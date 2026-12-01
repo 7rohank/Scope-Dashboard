@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope · Nashik Internship Lead Dashboard</title>
+<meta name="description" content="Marketing and sales dashboard for the Nashik Internship Meta lead-ads campaign.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366F1'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 21l5-6 4 3 5-7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16l4-5 3 2.5L18 7"/></svg></span>
+      <div><div class="brand-name">Scope</div><div class="brand-sub">Lead Intelligence</div></div>
+    </div>
+    <nav class="nav" role="tablist" aria-label="Dashboard sections">
+      <button class="nav-item active" role="tab" data-tab="overview" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Overview</span></button>
+      <button class="nav-item" role="tab" data-tab="campaign" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg><span>Campaign</span></button>
+      <button class="nav-item" role="tab" data-tab="sales" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><span>Sales Team</span></button>
+      <button class="nav-item" role="tab" data-tab="audience" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Audience</span></button>
+      <button class="nav-item" role="tab" data-tab="tracker" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Lead Tracker</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="live-dot"></div>
+      <div><div class="foot-label">Data snapshot</div><div class="foot-value" id="updated">—</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title-block">
+        <div class="eyebrow">Meta Lead Ads · Instagram &amp; Facebook</div>
+        <h1 id="page-title">Overview</h1>
+        <p class="lede" id="lede">—</p>
+      </div>
+      <div class="controls">
+        <label class="ctl"><span>Date</span><select id="f-date"><option value="">All days</option></select></label>
+        <label class="ctl"><span>Platform</span><select id="f-platform"><option value="">All platforms</option></select></label>
+        <label class="ctl"><span>BDE</span><select id="f-bde"><option value="">All BDEs</option></select></label>
+        <button class="icon-btn" id="reset" title="Clear filters" aria-label="Clear filters"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+        <button class="icon-btn" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page" id="overview" role="tabpanel">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid g-3-2">
+        <article class="card">
+          <div class="card-head"><div><h3>Lead flow by day</h3><p>Leads received each day, with how many are now warm</p></div></div>
+          <div class="chart h-280"><canvas id="ch-daily"></canvas></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h3>Lead quality</h3><p>Status set by the sales team</p></div></div>
+          <div class="donut-wrap"><div class="chart h-220"><canvas id="ch-status"></canvas><div class="donut-center"><b id="donut-total">—</b><span>leads</span></div></div><ul class="legend" id="lg-status"></ul></div>
+        </article>
+      </div>
+      <div class="grid g-2">
+        <article class="card">
+          <div class="card-head"><div><h3>Lead → meeting funnel</h3><p>Share of all leads reaching each step</p></div></div>
+          <div class="funnel" id="funnel"></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h3>Highlights</h3><p>What the numbers say right now</p></div></div>
+          <ul class="insights" id="insights"></ul>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-head"><div><h3>Result of the latest call</h3><p>Outcome of each lead's most recent call attempt</p></div></div>
+        <div class="chart h-220"><canvas id="ch-outcome"></canvas></div>
+      </article>
+    </section>
+
+    <!-- CAMPAIGN -->
+    <section class="page" id="campaign" role="tabpanel" hidden>
+      <div class="kpis" id="kpis-campaign"></div>
+      <article class="card">
+        <div class="card-head"><div><h3>Campaign → ad set → ad</h3><p>Performance of every ad. Warm % and meeting % are shares of that ad's leads.</p></div></div>
+        <div class="table-wrap"><table class="table" id="tb-creative">
+          <thead><tr><th>Campaign</th><th>Ad set</th><th>Ad</th><th>Form</th><th class="num">Leads</th><th class="num">Warm</th><th class="num">Warm %</th><th class="num">Meetings</th><th class="num">Meeting %</th><th class="num">Junk</th></tr></thead>
+          <tbody></tbody></table></div>
+      </article>
+      <div class="grid g-3-2">
+        <article class="card">
+          <div class="card-head"><div><h3>When leads arrive</h3><p>Leads by hour of day (IST): time your ads and first calls around the peak</p></div></div>
+          <div class="chart h-260"><canvas id="ch-hour"></canvas></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h3>Platform split</h3><p>Where the leads came from</p></div></div>
+          <div class="donut-wrap"><div class="chart h-220"><canvas id="ch-platform"></canvas></div><ul class="legend" id="lg-platform"></ul></div>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-head"><div><h3>Lead quality by day</h3><p>Whether the leads arriving each day turn warm, cold or junk</p></div></div>
+        <div class="chart h-260"><canvas id="ch-quality-day"></canvas></div>
+      </article>
+      <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><p><b>Cost metrics need spend data.</b> Ad spend, impressions and clicks aren't in the lead sheet yet, so cost per lead, cost per meeting and click-through rate are not shown. Add "Amount spent" per day or per ad to unlock them.</p></div>
+    </section>
+
+    <!-- SALES -->
+    <section class="page" id="sales" role="tabpanel" hidden>
+      <div class="kpis" id="kpis-sales"></div>
+      <div class="bde-cards" id="bde-cards"></div>
+      <div class="grid g-2">
+        <article class="card">
+          <div class="card-head"><div><h3>BDE comparison</h3><p>Leads handled, real conversations, warm leads and meetings booked</p></div></div>
+          <div class="chart h-280"><canvas id="ch-bde"></canvas></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h3>Pipeline stage</h3><p>Current sub status of every lead</p></div></div>
+          <div class="chart h-280"><canvas id="ch-sub"></canvas></div>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-head"><div><h3>Follow-up queue</h3><p>Leads waiting for a call-back, another attempt or a status, oldest first</p></div><span class="badge" id="fu-count">—</span></div>
+        <div class="table-wrap max-h"><table class="table" id="tb-followup">
+          <thead><tr><th>#</th><th>Lead date</th><th>City</th><th>Qualification</th><th>BDE</th><th>Status</th><th>Sub status</th><th class="num">Calls</th><th>Latest call</th></tr></thead>
+          <tbody></tbody></table></div>
+      </article>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section class="page" id="audience" role="tabpanel" hidden>
+      <div class="kpis" id="kpis-audience"></div>
+      <div class="grid g-2">
+        <article class="card">
+          <div class="card-head"><div><h3>Educational qualification</h3><p>Leads per answer (bars) and the share that turned warm (dots)</p></div></div>
+          <div class="chart h-280"><canvas id="ch-qual"></canvas></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h3>Can attend offline training in Nashik?</h3><p>Form answer, with warm rate for each</p></div></div>
+          <div class="split" id="offline"></div>
+        </article>
+      </div>
+      <div class="grid g-2">
+        <article class="card">
+          <div class="card-head"><div><h3>Top cities</h3><p>Spellings merged (Nasik, NASHIK → Nashik)</p></div></div>
+          <div class="chart h-300"><canvas id="ch-city"></canvas></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h3>Nashik city vs outside</h3><p>Local leads can join offline training without relocating</p></div></div>
+          <div class="split" id="local"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRACKER -->
+    <section class="page" id="tracker" role="tabpanel" hidden>
+      <article class="card">
+        <div class="card-head"><div><h3>Lead tracker</h3><p>Every lead in the current filter. Names, phone numbers and call notes stay in the private Google Sheet.</p></div>
+          <div class="tracker-tools">
+            <select id="t-status"><option value="">All statuses</option></select>
+            <input id="t-search" type="search" placeholder="Search city, qualification, stage…" aria-label="Search leads">
+            <a class="btn" id="dl" href="data/leads.csv" download>Download CSV</a>
+          </div>
+        </div>
+        <div class="table-meta" id="t-count">—</div>
+        <div class="table-wrap max-h tall"><table class="table sortable" id="tb-leads">
+          <thead><tr><th data-k="no" class="num">#</th><th data-k="date">Date</th><th data-k="time">Time</th><th data-k="city">City</th><th data-k="qualification">Qualification</th><th data-k="offline">Offline?</th><th data-k="platform">Platform</th><th data-k="bde">BDE</th><th data-k="status">Status</th><th data-k="sub_status">Sub status</th><th data-k="calls" class="num">Calls</th><th data-k="last_outcome">Latest call</th></tr></thead>
+          <tbody></tbody></table></div>
+      </article>
+    </section>
+
+    <footer class="foot">Built from Meta lead-form data (Sheet 2), cleaned by <code>scripts/clean_leads.py</code>. Times in IST. "Reached" = at least one call remark that records a real conversation.</footer>
+  </main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<script src="data/leads.js?v=2"></script>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>

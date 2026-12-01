@@ -1,0 +1,8 @@
+# Raw sheet exports contain names and phone numbers: never commit them
+data/raw/
+*.raw.csv
+sheet*.csv
+
+__pycache__/
+.DS_Store
+Thumbs.db
