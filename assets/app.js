@@ -1,10 +1,15 @@
 /* Scope · Lead Intelligence
- * Reads window.LEADS (data/leads.js, made by scripts/clean_leads.py) and draws every tab.
- * Every number is worked out here from the lead rows, so refreshing data/leads.js refreshes the page.
+ * Loads lead rows live from the Google Sheet through Netlify functions and draws every tab:
+ *   /          public view: /api/leads (no names, phone numbers or call notes)
+ *   /admin     admin view:  /api/admin-leads (password) adds the Lead Tracker and contact details
+ * The page checks the sheet again every minute and redraws only when something changed.
  */
 (() => {
   'use strict';
-  const ALL = Array.isArray(window.LEADS) ? window.LEADS : [];
+  let ALL = [];
+  const ADMIN = /^\/admin\/?$/.test(location.pathname) || new URLSearchParams(location.search).has('admin');
+  const KEY_STORE = 'scope-admin-key';
+  const POLL_MS = 60000;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,8 +23,8 @@
     ['Not updated', '#94a3b8'], ['Attempted', '#a78bfa'], ['Call Back', '#fbbf24'], ['Interested', '#22d3ee'],
     ['Meeting Scheduled', '#818cf8'], ['Meeting Done', '#34d399'], ['Not Interested', '#fb7185'],
   ];
-  const TITLES = { overview: 'Overview', campaign: 'Campaign performance', sales: 'Sales team', audience: 'Audience', tracker: 'Lead tracker' };
-  const SNAP = ALL.reduce((m, r) => (r.date > m ? r.date : m), '');
+  const TITLES = { overview: 'Overview', campaign: 'Campaign performance', sales: 'Sales team', profile: 'Candidate profile', tracker: 'Lead tracker' };
+  let SNAP = '';
 
   const ICON = {
     users: '<path d="M16 19a4 4 0 0 0-8 0"/><circle cx="12" cy="9" r="3.5"/><path d="M20 18a3.5 3.5 0 0 0-3-3.4M4 18a3.5 3.5 0 0 1 3-3.4"/>',
@@ -54,11 +59,13 @@
   const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-  const BDE_NAMES = [...new Set(ALL.map((r) => r.bde))].filter((b) => b !== 'Unassigned').sort();
+  let BDE_NAMES = [];
   const bdeColor = (name) => { const i = BDE_NAMES.indexOf(name); return i < 0 ? '#64748b' : BDE_C[i % BDE_C.length]; };
   const groupBy = (rows, key) => { const m = new Map(); rows.forEach((r) => { const k = typeof key === 'function' ? key(r) : r[key]; if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); return m; };
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const statusClass = (s) => (s === 'Not updated' ? 'nu' : s);
+  const lastRemark = (r) => (r.remarks && r.remarks.length ? r.remarks[r.remarks.length - 1] : '');
+  const ago = (t) => { const s = Math.round((Date.now() - t) / 1000); return s < 10 ? 'just now' : s < 60 ? `${s}s ago` : s < 3600 ? `${Math.round(s / 60)} min ago` : new Date(t).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }); };
   const isDark = () => document.documentElement.dataset.theme === 'dark';
 
   const filtered = (opts = {}) => ALL.filter((r) => (opts.ignoreDate || !state.date || r.date === state.date) && (!state.platform || r.platform === state.platform) && (!state.bde || r.bde === state.bde));
@@ -367,9 +374,10 @@
     chart('ch-outcome', { type: 'bar', data: { labels: oc.map((x) => x.k), datasets: [{ data: oc.map((x) => x.n), backgroundColor: oc.map((x) => OUTCOME_C[x.k] || '#64748b'), borderRadius: 8, borderSkipped: false, maxBarThickness: 22 }] },
       options: { indexAxis: 'y', scales: { x: gridScale({ beginAtZero: true }), y: noGrid({ ticks: { ...tick(), color: css('--fg-2') } }) }, plugins: { tooltip: { callbacks: { label: (c) => ` ${c.raw} leads (${pct(c.raw, s.n)}%)` } } } } });
 
+    if (!ADMIN) return;
     const fu = rows.filter((r) => r.status !== 'Junk' && (['Call Back', 'Attempted', 'Not updated'].includes(r.sub_status) || r.status === 'Not updated')).sort((a, b) => (a.date + a.time < b.date + b.time ? -1 : 1));
     $('#fu-count').textContent = `${fu.length} waiting`;
-    $('#tb-followup tbody').innerHTML = fu.map((r) => { const age = daysBetween(r.date, SNAP); const cls = age >= 4 ? 'old' : age >= 2 ? 'mid' : 'new'; return `<tr data-no="${r.no}"><td class="lead-id">#${r.no}</td><td><span class="age ${cls}">${age ? age + 'd' : 'today'}</span></td><td>${esc(r.city)}</td><td>${esc(r.qualification)}</td><td>${who(r.bde)}</td><td><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span></td><td>${esc(r.sub_status)}</td><td class="num">${r.calls}</td><td class="muted">${esc(r.last_outcome)}</td></tr>`; }).join('') || '<tr><td colspan="9" class="muted">Nothing waiting: every lead has a next step.</td></tr>';
+    $('#tb-followup tbody').innerHTML = fu.map((r) => { const age = daysBetween(r.date, SNAP); const cls = age >= 4 ? 'old' : age >= 2 ? 'mid' : 'new'; return `<tr data-no="${r.no}"><td class="lead-id">#${r.no}</td><td><b>${esc(r.name || '—')}</b></td><td><span class="age ${cls}">${age ? age + 'd' : 'today'}</span></td><td>${esc(r.city)}</td><td>${esc(r.qualification)}</td><td>${who(r.bde)}</td><td><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span></td><td>${esc(r.sub_status)}</td><td class="num">${r.calls}</td><td class="muted">${esc(r.last_outcome)}</td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">Nothing waiting: every lead has a next step.</td></tr>';
   }
   const who = (b) => `<span class="who"><i style="background:${bdeColor(b)}">${esc(b === 'Unassigned' ? '?' : initials(b))}</i>${esc(b)}</span>`;
 
@@ -408,19 +416,20 @@
 
   function renderTracker(rows) {
     const q = state.tSearch.trim().toLowerCase();
-    const list = rows.filter((r) => (!state.tStatus || r.status === state.tStatus) && (!q || [r.city, r.qualification, r.sub_status, r.bde, r.last_outcome, r.platform, r.offline, '#' + r.no].join(' ').toLowerCase().includes(q)));
+    const list = rows.filter((r) => (!state.tStatus || r.status === state.tStatus) && (!q || [r.name, r.phone, r.city, r.qualification, r.sub_status, r.bde, r.last_outcome, r.platform, r.offline, '#' + r.no, ...(r.remarks || [])].join(' ').toLowerCase().includes(q)));
     const { k, dir } = state.sort;
-    list.sort((a, b) => { const x = a[k], y = b[k]; const c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y)); return c * dir || (b.no - a.no); });
+    list.sort((a, b) => { const x = k === 'last_remark' ? lastRemark(a) : a[k] ?? '', y = k === 'last_remark' ? lastRemark(b) : b[k] ?? ''; const c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y)); return c * dir || (b.no - a.no); });
     $('#t-count').textContent = `Showing ${list.length} of ${rows.length} leads`;
     $$('#tb-leads th').forEach((th) => { th.classList.toggle('asc', th.dataset.k === k && dir === 1); th.classList.toggle('desc', th.dataset.k === k && dir === -1); });
-    $('#tb-leads tbody').innerHTML = list.map((r) => `<tr data-no="${r.no}"><td class="lead-id">#${r.no}</td><td>${dShort(r.date)} <span class="muted">${esc(r.time)}</span></td><td>${esc(r.city)}</td><td>${esc(r.qualification)}</td><td>${esc(r.offline)}</td><td>${esc(r.platform)}</td><td>${who(r.bde)}</td><td><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span></td><td>${esc(r.sub_status)}</td><td class="num">${r.calls}</td><td class="muted">${esc(r.last_outcome)}</td></tr>`).join('') || '<tr><td colspan="11" class="muted">No leads match.</td></tr>';
+    $('#tb-leads tbody').innerHTML = list.map((r) => `<tr data-no="${r.no}"><td class="lead-id">#${r.no}</td><td><b>${esc(r.name || '—')}</b></td><td>${dShort(r.date)} <span class="muted">${esc(r.time)}</span></td><td>${esc(r.city)}</td><td>${esc(r.qualification)}</td><td>${esc(r.offline)}</td><td>${esc(r.platform)}</td><td>${who(r.bde)}</td><td><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span></td><td>${esc(r.sub_status)}</td><td class="num">${r.calls}</td><td class="muted">${esc(r.last_outcome)}</td><td class="remark" title="${esc(lastRemark(r))}">${esc(lastRemark(r) || '—')}</td></tr>`).join('') || '<tr><td colspan="13" class="muted">No leads match.</td></tr>';
   }
 
   // ---------- lead drawer ----------
   function openLead(no) {
     const r = ALL.find((x) => x.no === +no);
     if (!r) return;
-    $('#dr-title').textContent = `Lead #${r.no}`;
+    $('#dr-title').textContent = r.name ? r.name : `Lead #${r.no}`;
+    const tel = (r.phone || '').replace(/[^\d+]/g, '');
     const steps = [
       ['Lead received', `${dLong(r.date)}, ${r.time} IST via ${r.platform}`, true],
       ['Assigned to a BDE', r.bde === 'Unassigned' ? 'Not assigned yet' : r.bde, r.bde !== 'Unassigned'],
@@ -431,7 +440,8 @@
       ['Meeting done', r.meeting_done ? 'Meeting happened' : 'Not yet', r.meeting_done],
     ];
     $('#dr-body').innerHTML = `
-      <div><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span> <span class="muted small">· ${esc(r.sub_status)}</span></div>
+      <div><span class="pill ${statusClass(r.status)}">${esc(r.status)}</span> <span class="muted small">· ${esc(r.sub_status)} · Lead #${r.no}</span></div>
+      ${tel ? `<div class="contact"><a class="btn" href="tel:${esc(tel)}">${svg('phone')}Call ${esc(r.phone)}</a><a class="ghost" href="https://wa.me/${esc(tel.replace(/^\+/, ''))}" target="_blank" rel="noopener">WhatsApp</a></div>` : ''}
       <dl class="dl">
         <div><dt>City</dt><dd>${esc(r.city)}</dd></div><div><dt>Qualification</dt><dd>${esc(r.qualification)}</dd></div>
         <div><dt>Offline in Nashik?</dt><dd>${esc(r.offline)}</dd></div><div><dt>BDE</dt><dd>${esc(r.bde)}</dd></div>
@@ -439,15 +449,16 @@
         <div style="grid-column:1/-1"><dt>Ad</dt><dd>${esc(r.ad)} <span class="muted">· ${esc(r.adset)}</span></dd></div>
       </dl>
       <div><p class="section-title">Journey</p><ol class="timeline">${steps.map(([t, d, ok, miss]) => `<li class="${ok ? 'done' : miss ? 'miss' : ''}"><span class="dot"></span><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>
-      <p class="muted small">Name, phone number and call notes are kept in the private Google Sheet only.</p>`;
+      ${r.remarks ? `<div><p class="section-title">Call notes</p>${r.remarks.length ? `<ol class="notes">${r.remarks.map((x, i) => `<li><span>Call ${i + 1}</span>${esc(x)}</li>`).join('')}</ol>` : '<p class="muted small">No call notes yet.</p>'}</div>` : ''}`;
     $('#scrim').hidden = false;
     later(() => { $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#dr-close').focus(); });
   }
   function closeLead() { $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); $('#scrim').hidden = true; }
 
   // ---------- orchestration ----------
-  const RENDER = { overview: renderOverview, campaign: renderCampaign, sales: renderSales, audience: renderAudience, tracker: renderTracker };
+  const RENDER = { overview: renderOverview, campaign: renderCampaign, sales: renderSales, profile: renderAudience, ...(ADMIN ? { tracker: renderTracker } : {}) };
   function render() {
+    if (!ALL.length) return;
     const rows = filtered();
     const s = summarize(rows);
     renderLede(s);
@@ -477,29 +488,107 @@
   }
   function fillSelect(sel, values) { values.forEach((v) => sel.add(new Option(v, v))); }
 
+  // ---------- live data ----------
+  let lastSig = '', lastSync = 0, loading = false, dateSeg = () => {};
+  const signedIn = () => !ADMIN || !!sessionStorage.getItem(KEY_STORE);
+  function setSync(kind, label) {
+    $('#sync-dot').className = 'pulse' + (kind === 'ok' ? '' : ' ' + kind);
+    $('#sync-label').textContent = label;
+  }
+  function tickSynced() { if (lastSync) $('#updated').textContent = ago(lastSync); }
+
+  function fillFilters() {
+    const counts = groupBy(ALL, 'date');
+    if (state.date && !counts.has(state.date)) state.date = '';
+    dateSeg = () => segmented($('#f-date'), [['', 'All days', `${ALL.length} leads`], ...allDays().map((d) => [d, `${dWk(d)} ${dShort(d)}`, `${counts.get(d).length} leads`])], state.date, (v) => { state.date = v; render(); });
+    dateSeg();
+    const refill = (sel, vals, key) => { const cur = sel.value; while (sel.options.length > 1) sel.remove(1); vals.forEach((v) => sel.add(new Option(v, v))); sel.value = vals.includes(cur) ? cur : ''; state[key] = sel.value; };
+    refill($('#f-platform'), [...new Set(ALL.map((r) => r.platform))].sort(), 'platform');
+    refill($('#f-bde'), [...new Set(ALL.map((r) => r.bde))].sort((a, b) => (a === 'Unassigned') - (b === 'Unassigned') || a.localeCompare(b)), 'bde');
+  }
+
+  function setData(rows) {
+    const before = ALL.length;
+    ALL = rows;
+    BDE_NAMES = [...new Set(ALL.map((r) => r.bde))].filter((b) => b !== 'Unassigned').sort();
+    SNAP = ALL.reduce((m, r) => (r.date > m ? r.date : m), '');
+    $('#side-campaign').textContent = [...new Set(ALL.map((r) => r.campaign))].filter(Boolean).join(', ') || '—';
+    fillFilters();
+    if (before) {
+      const added = ALL.length - before;
+      toast(added > 0 ? `Sheet updated: ${added} new lead${added > 1 ? 's' : ''}` : 'Sheet updated');
+      render();
+    } else {
+      openTab(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : 'overview', false);
+    }
+  }
+
+  async function load({ manual = false } = {}) {
+    if (loading) return;
+    loading = true;
+    $('#refresh').classList.add('spinning');
+    if (!lastSync) setSync('wait', 'Connecting to sheet…');
+    try {
+      const headers = {};
+      if (ADMIN) headers['x-admin-key'] = sessionStorage.getItem(KEY_STORE) || '';
+      const res = await fetch(ADMIN ? '/api/admin-leads' : '/api/leads', { headers, cache: 'no-store' });
+      const body = await res.json().catch(() => ({}));
+      if (ADMIN && res.status === 401) { sessionStorage.removeItem(KEY_STORE); showLogin('Wrong password. Try again.'); return; }
+      if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+      lastSync = Date.now();
+      tickSynced();
+      setSync('ok', 'Live from Google Sheet');
+      if (ADMIN) hideLogin();
+      const rows = body.rows || [];
+      const sig = JSON.stringify(rows);
+      if (sig !== lastSig) { lastSig = sig; setData(rows); }
+      else if (manual) toast('Already up to date');
+    } catch (err) {
+      setSync('err', 'Sheet unreachable, retrying');
+      if (!ALL.length) $('#lede').textContent = `Could not load the sheet: ${err.message}`;
+      if (ADMIN && !$('#login').hidden) showLogin(err.message);
+      if (manual) toast('Could not reach the sheet');
+    } finally {
+      loading = false;
+      $('#refresh').classList.remove('spinning');
+    }
+  }
+
+  // ---------- admin sign-in ----------
+  function showLogin(msg = '') {
+    $('#login').hidden = false;
+    $('#login-err').textContent = msg;
+    $('#login-btn').disabled = false;
+    $('#login-btn').textContent = 'Sign in';
+    setTimeout(() => $('#login-pass').focus(), 50);
+  }
+  function hideLogin() { $('#login').hidden = true; }
+
+  function exportCsv() {
+    const cols = ['no', 'name', 'phone', 'date', 'time', 'city', 'qualification', 'offline', 'platform', 'bde', 'status', 'sub_status', 'calls', 'last_outcome'];
+    const cell = (v) => { const t = Array.isArray(v) ? v.join(' | ') : String(v ?? ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const csv = [[...cols, 'remarks'].join(','), ...filtered().map((r) => [...cols.map((c) => cell(r[c])), cell(r.remarks)].join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `scope-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
   function init() {
     const saved = localStorage.getItem('scope-theme');
     if (saved) document.documentElement.dataset.theme = saved;
     chartDefaults();
-    $('#updated').textContent = window.LEADS_UPDATED || '—';
-    $('#side-campaign').textContent = [...new Set(ALL.map((r) => r.campaign))].join(', ') || '—';
-
-    const counts = groupBy(ALL, 'date');
-    const dateSeg = () => segmented($('#f-date'), [['', 'All days', `${ALL.length} leads`], ...allDays().map((d) => [d, `${dWk(d)} ${dShort(d)}`, `${counts.get(d).length} leads`])], state.date, (v) => { state.date = v; render(); });
-    dateSeg();
-    fillSelect($('#f-platform'), [...new Set(ALL.map((r) => r.platform))].sort());
-    fillSelect($('#f-bde'), [...new Set(ALL.map((r) => r.bde))].sort((a, b) => (a === 'Unassigned') - (b === 'Unassigned') || a.localeCompare(b)));
-    segmented($('#t-status'), [['', 'All'], ...STATUS.filter((st) => ALL.some((r) => r.status === st)).map((st) => [st, st])], '', (v) => { state.tStatus = v; render(); });
+    if (!ADMIN) $$('.admin-only').forEach((el) => el.remove());
+    document.body.classList.toggle('is-admin', ADMIN);
 
     $('#f-platform').addEventListener('change', (e) => { state.platform = e.target.value; render(); });
     $('#f-bde').addEventListener('change', (e) => { state.bde = e.target.value; render(); });
-    $('#t-search').addEventListener('input', (e) => { state.tSearch = e.target.value; render(); });
     $('#reset').addEventListener('click', () => { state.date = state.platform = state.bde = ''; $('#f-platform').value = ''; $('#f-bde').value = ''; dateSeg(); render(); });
     $('#theme').addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('scope-theme', t); chartDefaults(); render(); });
-    $('#share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); toast('Link copied to clipboard'); } catch { toast(location.href); } });
+    $('#share').addEventListener('click', async () => { const url = location.origin + '/' + (location.hash || ''); try { await navigator.clipboard.writeText(url); toast('Public link copied'); } catch { toast(url); } });
     $('#print').addEventListener('click', () => window.print());
-    $$('#tb-leads th').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.k; state.sort = { k, dir: state.sort.k === k ? -state.sort.dir : (['no', 'calls', 'date'].includes(k) ? -1 : 1) }; render(); }));
-    ['#tb-leads', '#tb-followup'].forEach((t) => $(t).addEventListener('click', (e) => { const tr = e.target.closest('tr[data-no]'); if (tr) openLead(tr.dataset.no); }));
+    $('#refresh').addEventListener('click', () => { if (signedIn()) load({ manual: true }); });
     $('#dr-close').addEventListener('click', closeLead);
     $('#scrim').addEventListener('click', closeLead);
     $$('.nav-item').forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
@@ -508,19 +597,42 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') return closeLead();
       if (e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (ADMIN && !$('#login').hidden) return;
       const tabs = Object.keys(RENDER), i = +e.key - 1;
       if (i >= 0 && i < tabs.length) openTab(tabs[i]);
     });
 
+    if (ADMIN) {
+      segmented($('#t-status'), [['', 'All'], ...STATUS.map((st) => [st, st])], '', (v) => { state.tStatus = v; render(); });
+      $('#t-search').addEventListener('input', (e) => { state.tSearch = e.target.value; render(); });
+      $$('#tb-leads th').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.k; state.sort = { k, dir: state.sort.k === k ? -state.sort.dir : (['no', 'calls', 'date'].includes(k) ? -1 : 1) }; render(); }));
+      ['#tb-leads', '#tb-followup'].forEach((t) => $(t).addEventListener('click', (e) => { const tr = e.target.closest('tr[data-no]'); if (tr) openLead(tr.dataset.no); }));
+      $('#dl').addEventListener('click', exportCsv);
+      $('#logout').addEventListener('click', () => { sessionStorage.removeItem(KEY_STORE); location.href = '/'; });
+      $('#login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        sessionStorage.setItem(KEY_STORE, $('#login-pass').value);
+        $('#login-pass').value = '';
+        $('#login-btn').disabled = true;
+        $('#login-btn').textContent = 'Checking…';
+        $('#login-err').textContent = '';
+        load();
+      });
+    }
+
     // Print every tab
     let before = null;
-    window.addEventListener('beforeprint', () => { before = state.tab; $$('.page').forEach((p) => { p.hidden = false; }); const rows = filtered(), s = summarize(rows); Object.values(RENDER).forEach((fn) => fn(rows, s)); });
+    window.addEventListener('beforeprint', () => { if (!ALL.length) return; before = state.tab; $$('.page').forEach((p) => { p.hidden = false; }); const rows = filtered(), s = summarize(rows); Object.values(RENDER).forEach((fn) => fn(rows, s)); });
     window.addEventListener('afterprint', () => { if (before) openTab(before, false); before = null; });
 
-    if (!ALL.length) { $('#lede').textContent = 'No data found: run scripts/clean_leads.py to create data/leads.js.'; return; }
+    $('#lede').textContent = 'Loading live data from the sheet…';
     if (!window.Chart) $('#lede').insertAdjacentHTML('afterend', '<p class="lede" style="color:var(--rose)">Charts could not load (no connection to cdn.jsdelivr.net). Numbers and tables still work.</p>');
-    openTab(location.hash.slice(1) || 'overview', false);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveGlider);
+
+    if (signedIn()) load(); else showLogin();
+    setInterval(() => { if (document.visibilityState === 'visible' && signedIn()) load(); }, POLL_MS);
+    setInterval(tickSynced, 10000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && signedIn() && Date.now() - lastSync > 30000) load(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

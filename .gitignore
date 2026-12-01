@@ -6,3 +6,6 @@ sheet*.csv
 __pycache__/
 .DS_Store
 Thumbs.db
+
+# Local secrets for scripts/dev-server.mjs
+.env

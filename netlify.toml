@@ -1,11 +1,30 @@
-# Static site: no build step, publish the repo root.
+# Static site + two functions (netlify/functions) that read the Google Sheet live.
+# Set these in Netlify: Project configuration > Environment variables
+#   SHEET_ID        id of the Google Sheet (from its URL)
+#   SHEET_GID       tab id of Sheet 2 (the number after gid= in its URL)
+#   ADMIN_PASSWORD  password for the /admin view
 [build]
   publish = "."
   command = ""
 
-# Keep raw exports and scripts off the live site.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Admin view is the same page in admin mode
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+
+# Keep source folders off the live site
 [[redirects]]
   from = "/scripts/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
   to = "/404"
   status = 404
   force = true
@@ -16,3 +35,4 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Robots-Tag = "noindex"
+    X-Frame-Options = "DENY"
