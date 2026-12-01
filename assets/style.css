@@ -481,3 +481,7 @@ h1 { margin: 8px 0 8px; font-family: var(--display); font-size: 38px; font-weigh
   body:not(.is-admin) .app, body:not(.is-admin) .aurora, body:not(.is-admin) .dots { display: none !important; }
   body:not(.is-admin)::before { content: "Printing and PDF export are available in the admin view only."; display: block; padding: 40px; font: 600 16px Inter, sans-serif; color: #000; }
 }
+
+.side-card { gap: 12px; }
+.side-meta { border-top: 0; padding-top: 0; align-items: center; }
+.sync-err { color: var(--rose) !important; }

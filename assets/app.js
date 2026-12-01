@@ -492,10 +492,11 @@
   let lastSig = '', lastSync = 0, loading = false, dateSeg = () => {};
   const signedIn = () => !ADMIN || !!sessionStorage.getItem(KEY_STORE);
   function setSync(kind, label) {
-    $('#sync-dot').className = 'pulse' + (kind === 'ok' ? '' : ' ' + kind);
-    $('#sync-label').textContent = label;
+    const el = $('#updated');
+    el.classList.toggle('sync-err', kind === 'err');
+    if (kind !== 'ok') el.textContent = label;
   }
-  function tickSynced() { if (lastSync) $('#updated').textContent = ago(lastSync); }
+  function tickSynced() { if (lastSync && !$('#updated').classList.contains('sync-err')) $('#updated').textContent = ago(lastSync); }
 
   function fillFilters() {
     const counts = groupBy(ALL, 'date');
@@ -512,7 +513,6 @@
     ALL = rows;
     BDE_NAMES = [...new Set(ALL.map((r) => r.bde))].filter((b) => b !== 'Unassigned').sort();
     SNAP = ALL.reduce((m, r) => (r.date > m ? r.date : m), '');
-    $('#side-campaign').textContent = [...new Set(ALL.map((r) => r.campaign))].filter(Boolean).join(', ') || '—';
     fillFilters();
     if (before) {
       const added = ALL.length - before;
@@ -527,7 +527,7 @@
     if (loading) return;
     loading = true;
     $('#refresh').classList.add('spinning');
-    if (!lastSync) setSync('wait', 'Connecting to sheet…');
+    if (!lastSync) setSync('wait', 'Connecting…');
     try {
       const headers = {};
       if (ADMIN) headers['x-admin-key'] = sessionStorage.getItem(KEY_STORE) || '';
@@ -536,15 +536,15 @@
       if (ADMIN && res.status === 401) { sessionStorage.removeItem(KEY_STORE); showLogin('Wrong password. Try again.'); return; }
       if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
       lastSync = Date.now();
+      setSync('ok');
       tickSynced();
-      setSync('ok', 'Live from Google Sheet');
       if (ADMIN) hideLogin();
       const rows = body.rows || [];
       const sig = JSON.stringify(rows);
       if (sig !== lastSig) { lastSig = sig; setData(rows); }
       else if (manual) toast('Already up to date');
     } catch (err) {
-      setSync('err', 'Sheet unreachable, retrying');
+      setSync('err', 'Retrying…');
       if (!ALL.length) $('#lede').textContent = `Could not load the sheet: ${err.message}`;
       if (ADMIN && !$('#login').hidden) showLogin(err.message);
       if (manual) toast('Could not reach the sheet');
