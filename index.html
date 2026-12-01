@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
@@ -139,11 +139,6 @@
           <div class="card-head"><div><h3>Lead quality by day</h3><p>Whether each day's leads turned warm, cold or junk</p></div></div>
           <div class="chart h-260"><canvas id="ch-quality-day"></canvas></div>
         </article>
-        <article class="card unlock">
-          <div class="unlock-ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg></div>
-          <div><h3>Unlock cost metrics</h3><p>Add <b>Amount spent</b> per day or per ad to the sheet to see <b>cost per lead</b>, <b>cost per warm lead</b>, <b>cost per meeting</b> and <b>CTR</b> here.</p></div>
-          <div class="unlock-tags"><span>CPL</span><span>CPWL</span><span>Cost / meeting</span><span>CTR</span></div>
-        </article>
       </section>
 
       <!-- SALES -->
@@ -214,7 +209,7 @@
         </article>
       </section>
 
-      <footer class="foot">
+      <footer class="foot admin-only">
         <span>Live from the Meta lead-form sheet (Sheet 2), refreshed every minute. Times in IST.</span>
         <span>"Reached" = at least one call remark records a real conversation. Δ compares the latest half of the selected days with the half before.</span>
       </footer>
@@ -246,6 +241,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=8"></script>
 </body>
 </html>

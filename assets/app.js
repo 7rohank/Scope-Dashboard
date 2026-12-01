@@ -545,7 +545,7 @@
       else if (manual) toast('Already up to date');
     } catch (err) {
       setSync('err', 'Retrying…');
-      if (!ALL.length) $('#lede').textContent = `Could not load the sheet: ${err.message}`;
+      if (!ALL.length) $('#lede').textContent = ADMIN ? `Could not load the sheet: ${err.message}` : 'The dashboard is temporarily unavailable. Please try again in a minute.';
       if (ADMIN && !$('#login').hidden) showLogin(err.message);
       if (manual) toast('Could not reach the sheet');
     } finally {
@@ -626,7 +626,7 @@
     window.addEventListener('afterprint', () => { if (before) openTab(before, false); before = null; });
 
     $('#lede').textContent = 'Loading live data from the sheet…';
-    if (!window.Chart) $('#lede').insertAdjacentHTML('afterend', '<p class="lede" style="color:var(--rose)">Charts could not load (no connection to cdn.jsdelivr.net). Numbers and tables still work.</p>');
+    if (!window.Chart) $('#lede').insertAdjacentHTML('afterend', '<p class="lede" style="color:var(--rose)">Charts could not load. Please check your connection and reload.</p>');
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveGlider);
 
     if (signedIn()) load(); else showLogin();
