@@ -586,8 +586,8 @@
     $('#f-bde').addEventListener('change', (e) => { state.bde = e.target.value; render(); });
     $('#reset').addEventListener('click', () => { state.date = state.platform = state.bde = ''; $('#f-platform').value = ''; $('#f-bde').value = ''; dateSeg(); render(); });
     $('#theme').addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('scope-theme', t); chartDefaults(); render(); });
-    $('#share').addEventListener('click', async () => { const url = location.origin + '/' + (location.hash || ''); try { await navigator.clipboard.writeText(url); toast('Public link copied'); } catch { toast(url); } });
-    $('#print').addEventListener('click', () => window.print());
+    if (ADMIN) $('#share').addEventListener('click', async () => { const url = location.origin + '/' + (location.hash || ''); try { await navigator.clipboard.writeText(url); toast('Public link copied'); } catch { toast(url); } });
+    if (ADMIN) $('#print').addEventListener('click', () => window.print());
     $('#refresh').addEventListener('click', () => { if (signedIn()) load({ manual: true }); });
     $('#dr-close').addEventListener('click', closeLead);
     $('#scrim').addEventListener('click', closeLead);

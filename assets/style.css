@@ -475,3 +475,9 @@ h1 { margin: 8px 0 8px; font-family: var(--display); font-size: 38px; font-weigh
 .notes li { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); font-size: 13px; line-height: 1.5; white-space: pre-line; }
 .notes li span { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 2px; }
 @media (max-width: 900px) { .nav-lock { display: none; } }
+
+/* Public link: printing / PDF export is for admins only */
+@media print {
+  body:not(.is-admin) .app, body:not(.is-admin) .aurora, body:not(.is-admin) .dots { display: none !important; }
+  body:not(.is-admin)::before { content: "Printing and PDF export are available in the admin view only."; display: block; padding: 40px; font: 600 16px Inter, sans-serif; color: #000; }
+}
