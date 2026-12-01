@@ -2,7 +2,7 @@
 
 A marketing and sales dashboard for the **Nashik Internship** Meta lead-ads campaign (Instagram & Facebook lead forms), built as a static site with no build step and no backend.
 
-**Live:** https://7rohank.github.io/Scope-Dashboard/ (after GitHub Pages is enabled, see below)
+**Live:** https://scope-dashboard.netlify.app/ (hosted on Netlify, which redeploys on every push to `main`)
 
 ## What's inside
 
@@ -35,7 +35,7 @@ scripts/clean_leads.py  turns the raw sheet export into the two data files
    ```bash
    python scripts/clean_leads.py data/raw/sheet2.csv
    ```
-4. Commit `data/leads.js` and `data/leads.csv` and push. GitHub Pages republishes in about a minute.
+4. Commit `data/leads.js` and `data/leads.csv` and push. Netlify republishes in about a minute.
 
 ## Privacy
 
@@ -63,6 +63,7 @@ python -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Enable GitHub Pages
+## Hosting (Netlify)
 
-Repo **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+The site is deployed by Netlify from this repo (`netlify.toml`: no build, publish the repo root).
+Every push to `main` goes live in about a minute. The site is marked `noindex` so search engines skip it.
