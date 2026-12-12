@@ -274,7 +274,7 @@
     if (s.n) {
       ins.push(['insta', '#f472b6', `Instagram brings <b>${pct(s.ig, s.n)}%</b> of leads${s.ig < s.n ? `; Facebook brings the other ${fmtN(s.n - s.ig)}` : ''}.`]);
       const hours = [...groupBy(rows, 'hour')].map(([h, g]) => ({ h: +h, n: g.length })).sort((a, b) => b.n - a.n);
-      if (hours[0]) ins.push(['clock', '#a78bfa', `Busiest hour is <b>${hr(hours[0].h)} – ${hr(hours[0].h + 1)}</b> IST (${hours[0].n} leads). Call new leads in this window.`]);
+      if (hours[0]) ins.push(['clock', '#a78bfa', `Busiest hour is <b>${hr(hours[0].h)} – ${hr(hours[0].h + 1)}</b> sheet time (${hours[0].n} leads).`]);
       const q = [...groupBy(rows, 'qualification')].map(([k, g]) => ({ k, n: g.length, w: g.filter((r) => r.status === 'Warm').length })).filter((x) => x.n >= 5).sort((a, b) => b.w / b.n - a.w / a.n)[0];
       if (q) ins.push(['cap', '#34d399', `<b>${esc(q.k)}</b> leads convert best: <b>${pct(q.w, q.n)}%</b> warm (${q.w} of ${q.n}).`]);
       const b = [...groupBy(rows.filter((r) => r.bde !== 'Unassigned'), 'bde')].map(([k, g]) => ({ k, m: g.filter((r) => r.meeting).length })).sort((a, b2) => b2.m - a.m)[0];
@@ -307,7 +307,7 @@
       { label: 'Instagram share', value: pct(s.ig, s.n), suffix: '%', icon: 'insta', accent: '#f472b6', sub: `${fmtN(s.ig)} of ${fmtN(s.n)} leads` },
       { label: 'Warm rate', value: s.warmRate, suffix: '%', icon: 'flame', accent: '#34d399', delta: delta(cmp, 'warmRate', { rate: true }), sub: 'lead quality' },
       { label: 'Junk rate', value: s.junkRate, suffix: '%', icon: 'x', accent: '#fb7185', delta: delta(cmp, 'junkRate', { rate: true, goodUp: false }), sub: 'wrong / not interested' },
-      { label: 'Peak hour (IST)', text: peak && peak.n ? `${hr(peak.h)}` : '—', icon: 'clock', accent: '#a78bfa', sub: peak && peak.n ? `${peak.n} leads in that hour` : '' },
+      { label: 'Peak hour (sheet time)', text: peak && peak.n ? `${hr(peak.h)}` : '—', icon: 'clock', accent: '#a78bfa', sub: peak && peak.n ? `${peak.n} leads in that hour` : '' },
     ]);
 
     const ads = [...groupBy(rows, (r) => [r.campaign, r.adset, r.ad, r.form].join('|'))].map(([k, g]) => { const [campaign, adset, ad, form] = k.split('|'); return { campaign, adset, ad, form, n: g.length, w: g.filter((r) => r.status === 'Warm').length, m: g.filter((r) => r.meeting).length, j: g.filter((r) => r.status === 'Junk').length, ig: g.filter((r) => r.platform === 'Instagram').length }; }).sort((a, b) => b.n - a.n);
@@ -323,7 +323,7 @@
       </article>`).join('') || '<article class="card muted">No leads match these filters.</article>';
 
     chart('ch-hour', { type: 'bar', data: { labels: hours.map((x) => hrShort(x.h)), datasets: [{ label: 'Leads', data: hours.map((x) => x.n), backgroundColor: hours.map((x) => (x.h === peak.h && x.n ? '#22d3ee' : 'rgba(129,140,248,.7)')), hoverBackgroundColor: '#a5b4fc', borderRadius: 6, borderSkipped: false }] },
-      options: { scales: { x: noGrid({ ticks: { ...tick(), autoSkip: true, maxRotation: 0 } }), y: gridScale({ beginAtZero: true }) }, plugins: { tooltip: { callbacks: { title: (it) => `${hr(hours[it[0].dataIndex].h)} – ${hr(hours[it[0].dataIndex].h + 1)} IST`, label: (c) => ` ${c.raw} leads · ${hours[c.dataIndex].w} warm` } } } } });
+      options: { scales: { x: noGrid({ ticks: { ...tick(), autoSkip: true, maxRotation: 0 } }), y: gridScale({ beginAtZero: true }) }, plugins: { tooltip: { callbacks: { title: (it) => `${hr(hours[it[0].dataIndex].h)} – ${hr(hours[it[0].dataIndex].h + 1)} (sheet time)`, label: (c) => ` ${c.raw} leads · ${hours[c.dataIndex].w} warm` } } } } });
 
     const pf = [...groupBy(rows, 'platform')].map(([k, g], i) => ({ label: k, value: g.length, color: k === 'Instagram' ? '#f472b6' : k === 'Facebook' ? '#60a5fa' : BDE_C[i] })).sort((a, b) => b.value - a.value);
     legend('#lg-platform', pf, s.n);
@@ -431,7 +431,7 @@
     $('#dr-title').textContent = r.name ? r.name : `Lead #${r.no}`;
     const tel = (r.phone || '').replace(/[^\d+]/g, '');
     const steps = [
-      ['Lead received', `${dLong(r.date)}, ${r.time} IST via ${r.platform}`, true],
+      ['Lead received', `${dLong(r.date)}, ${r.time} (sheet time) via ${r.platform}`, true],
       ['Assigned to a BDE', r.bde === 'Unassigned' ? 'Not assigned yet' : r.bde, r.bde !== 'Unassigned'],
       ['Called', r.calls ? `${r.calls} call${r.calls > 1 ? 's' : ''} logged · latest: ${r.last_outcome}` : 'No calls logged yet', r.calls > 0],
       ['Reached', r.reached ? 'Had a real conversation' : 'Not reached yet', r.reached],

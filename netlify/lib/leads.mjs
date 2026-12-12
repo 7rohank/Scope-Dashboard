@@ -65,13 +65,12 @@ export function outcome(remark) {
 }
 const isConversation = (r) => ['Not interested', 'Meeting / visit planned', 'Spoke to lead'].includes(outcome(r));
 
-/** Convert an ISO time with offset to IST date / time / hour. */
-function toIst(iso) {
+/** Date / time / hour exactly as written in the sheet's created_time (the Meta export's own time zone, e.g. -05:00). */
+function sheetTime(iso) {
   const t = Date.parse(iso);
-  if (Number.isNaN(t)) return null;
-  const d = new Date(t + 330 * 60000); // UTC+5:30
-  const p = (n) => String(n).padStart(2, '0');
-  return { date: `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`, time: `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`, hour: d.getUTCHours(), ts: t };
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
+  if (Number.isNaN(t) || !m) return null;
+  return { date: m[1], time: `${m[2]}:${m[3]}`, hour: Number(m[2]), ts: t };
 }
 
 /** Turn the raw CSV into rows. `admin` adds name, phone and the call remarks. */
@@ -84,7 +83,7 @@ export function cleanRows(csvText, { admin = false } = {}) {
 
   const out = [];
   for (const cells of table) {
-    const ist = toIst(get(cells, 'created_time'));
+    const ist = sheetTime(get(cells, 'created_time'));
     if (!ist) continue;
     const remarks = remarkIdx.map((i) => (cells[i] || '').trim()).filter(Boolean);
     const sub = get(cells, 'Sub status').replace('Intrested', 'Interested') || 'Not updated';
