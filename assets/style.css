@@ -170,10 +170,11 @@ code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: rg
 }
 /* Report navigation + live Data Studio report page */
 .top-nav { display: flex; align-items: center; gap: 4px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-right: auto; margin-left: 12px; }
-.top-nav a { font: 600 13px var(--ui); color: var(--fg-2); text-decoration: none; padding: 7px 14px; border-radius: 999px; transition: color .2s, background .2s; white-space: nowrap; }
+.top-nav a { font: 600 13px var(--ui); cursor: pointer; color: var(--fg-2); text-decoration: none; padding: 7px 14px; border-radius: 999px; transition: color .2s, background .2s; white-space: nowrap; }
 .top-nav a:hover { color: var(--red); }
 .top-nav a[aria-current="page"] { background: var(--surface); color: var(--red); box-shadow: 0 1px 2px rgba(20, 22, 26, .08), 0 4px 10px -6px rgba(20, 22, 26, .25); }
 .report-card { padding-bottom: 20px; }
+.tab-panel[hidden] { display: none !important; }
 .report-card .btn { text-decoration: none; }
 .report-frame { position: relative; width: 100%; height: calc(100vh - 150px); min-height: 720px; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
 .report-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -185,6 +186,8 @@ code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: rg
 }
 @media (max-width: 640px) {
   .report-frame { min-height: 640px; height: 80vh; }
+  .top-nav { gap: 2px; overflow-x: auto; justify-content: space-between; }
+  .top-nav a { padding: 7px 8px; font-size: 11.5px; letter-spacing: -.01em; }
 }
 @media print {
   .topbar { position: static; } .top-nav, .btn, .search, .pill-select, .seg { display: none !important; }
