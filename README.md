@@ -8,6 +8,18 @@ It reads two files and needs no server, sheet or login.
 
 KPIs (keywords tracked, volume, average rank, top 10, estimated clicks, not ranking), rank distribution, volume by course, month-over-month trend, location comparison, quick wins (ranks 4 to 20), movers, a course by location heatmap, and a sortable keyword table with CSV export. Light and dark theme.
 
+## Tabs
+
+The page has three tabs in the header. Each has its own link: `#keywords`, `#search`, `#traffic`.
+
+- **Keyword Rankings** (`#keywords`): the built-in keyword dashboard below, from `data/keywords.csv`.
+- **Search Visibility** (`#search`) and **Traffic Report** (`#traffic`): the two pages of the Data Studio (Looker Studio) report *SCOPE (scope.org.in) - SEO & Traffic Dashboard*, embedded live. They read Google Search Console and Google Analytics 4 and refresh in Data Studio, so nothing here needs updating.
+
+Notes on the embedded report:
+- Embedding is turned on in the report (File, Embed report).
+- Who can see it here follows the report's **Share** settings in Data Studio, not this repo. If it is shared only with specific Google accounts, visitors must be signed in with one of them.
+- Each report tab loads only when it is first opened (`assets/tabs.js`). To point a tab at another report page, change the `data-src` and the "Open full screen" link in `index.html`.
+
 ## Data
 
 - `data/keywords.csv`: one row per **keyword × location × month**. Columns: `month` (YYYY-MM), `keyword`, `cluster`, `intent`, `page`, `geo` (India, Maharashtra, Mumbai, Pune or Nashik), `volume`, `competition` (Low / Medium / High), `kd` (0 to 100), `cpc` (INR), `rank` (position; `0` or empty means not in the top 50).
@@ -26,7 +38,8 @@ The shipped CSV is **placeholder data**, not measured figures. Get real numbers 
 ## Project layout
 
 ```
-index.html              page
+index.html              page (three tabs)
+assets/tabs.js          tab switching and lazy loading of the embedded report
 assets/style.css        design
 assets/app.js           dashboard logic (Chart.js 4 from jsDelivr)
 data/keywords.csv       keyword data
