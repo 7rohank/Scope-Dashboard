@@ -32,7 +32,8 @@
       <button class="nav-item" role="tab" data-tab="campaign"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg><span>Campaign</span><kbd>2</kbd></button>
       <button class="nav-item" role="tab" data-tab="sales"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><span>Sales Team</span><kbd>3</kbd></button>
       <button class="nav-item" role="tab" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Candidate Profile</span><kbd>4</kbd></button>
-      <button class="nav-item admin-only" role="tab" data-tab="tracker"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Lead Tracker</span><kbd>5</kbd></button>
+      <button class="nav-item" role="tab" data-tab="keywords"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6M11 8v6"/></svg><span>Keyword Rankings</span><kbd>5</kbd></button>
+      <button class="nav-item admin-only" role="tab" data-tab="tracker"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Lead Tracker</span><kbd>6</kbd></button>
       <div class="nav-lock admin-only"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Admin view</div>
     </nav>
 
@@ -58,7 +59,7 @@
     <div class="content">
       <section class="hero">
         <div class="hero-text">
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Meta Lead Ads · Instagram &amp; Facebook</div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="eyebrow-text">Meta Lead Ads · Instagram &amp; Facebook</span></div>
           <h1 id="page-title">Overview</h1>
           <p class="lede" id="lede">—</p>
         </div>
@@ -190,6 +191,68 @@
             <div class="split" id="local"></div>
           </article>
         </div>
+      </section>
+
+      <!-- KEYWORDS -->
+      <section class="page" id="keywords" role="tabpanel" hidden>
+        <div class="notice" id="kw-notice" hidden></div>
+        <article class="card">
+          <div class="card-head"><div><h3>Keyword filters</h3><p>Pick a location and report month. These filters apply to this tab only.</p></div>
+            <div class="tracker-tools">
+              <div class="seg small" id="kw-geo" role="radiogroup" aria-label="Location"></div>
+              <label class="pill-select"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><select id="kw-month" aria-label="Report month"></select></label>
+              <label class="pill-select"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><select id="kw-cluster" aria-label="Course cluster"><option value="">All clusters</option></select></label>
+              <label class="pill-select"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><select id="kw-intent" aria-label="Search intent"><option value="">All intents</option></select></label>
+              <label class="pill-select"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><select id="kw-comp" aria-label="Competition"><option value="">All competition</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+            </div>
+          </div>
+        </article>
+        <div class="kpis" id="kpis-kw"></div>
+        <div class="grid g-2">
+          <article class="card">
+            <div class="card-head"><div><h3>Rank distribution</h3><p>Keywords by Google position (lower is better)</p></div></div>
+            <div class="chart h-280"><canvas id="ch-kw-rank"></canvas></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><div><h3>Search volume by course</h3><p>Monthly searches per cluster, with how many keywords are on page 1</p></div></div>
+            <div class="chart h-280"><canvas id="ch-kw-cluster"></canvas></div>
+          </article>
+        </div>
+        <div class="grid g-2">
+          <article class="card">
+            <div class="card-head"><div><h3>Month-over-month trend</h3><p>Top-10 keywords (bars) and average rank (line) for the selected location</p></div></div>
+            <div class="chart h-280"><canvas id="ch-kw-trend"></canvas></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><div><h3>Nashik, Pune, Mumbai, Maharashtra, India</h3><p>Top-10 share and average rank for each location</p></div></div>
+            <div class="chart h-280"><canvas id="ch-kw-geo"></canvas></div>
+          </article>
+        </div>
+        <div class="grid g-2">
+          <article class="card">
+            <div class="card-head"><div><h3>Quick wins</h3><p>Ranks 4 to 20 with the most search volume: the cheapest to push onto page 1</p></div></div>
+            <div class="table-wrap max-h"><table class="table" id="tb-kwwin"><tbody></tbody></table></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><div><h3>Movers</h3><p>Biggest rank changes against the previous report month</p></div></div>
+            <div class="table-wrap max-h"><table class="table" id="tb-kwmove"><tbody></tbody></table></div>
+          </article>
+        </div>
+        <article class="card">
+          <div class="card-head"><div><h3>Average rank: course by location</h3><p>Green is page 1, amber is page 2, red is deeper. Ignores the location filter.</p></div></div>
+          <div class="table-wrap"><table class="table hm" id="tb-kwheat"><tbody></tbody></table></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h3>Keyword ranking report</h3><p id="kw-count">—</p></div>
+            <div class="tracker-tools">
+              <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="kw-search" type="search" placeholder="Search keyword…" aria-label="Search keywords"></label>
+              <button class="btn" id="kw-dl" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap max-h tall"><table class="table sortable" id="tb-kw">
+            <thead><tr><th data-k="keyword">Keyword</th><th data-k="cluster">Course</th><th data-k="intent">Intent</th><th data-k="page">Target page</th><th data-k="volume" class="num">Monthly volume</th><th data-k="competition">Competition</th><th data-k="kd" class="num">KD</th><th data-k="cpc" class="num">CPC ₹</th><th data-k="rank" class="num">Rank</th><th data-k="chg" class="num">Change</th><th data-k="score" class="num">Opportunity</th></tr></thead>
+            <tbody></tbody></table></div>
+        </article>
       </section>
 
       <!-- TRACKER -->

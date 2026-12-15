@@ -41,9 +41,10 @@ Google Sheet (Sheet 2) ──► Netlify function ──► dashboard in the bro
 | **Campaign** | Ad cards (leads, warm %, meeting %, junk %), leads by hour, platform split, lead quality by day |
 | **Sales Team** | BDE leaderboard with reach / warm / meeting rings, pipeline board, BDE comparison, latest call outcomes, and (admin only) the follow-up queue |
 | **Candidate Profile** | Qualification mix and which converts best, offline-training readiness, top cities, Nashik city vs outside |
+| **Keyword Rankings** | Monthly search volume, competition, KD, CPC and Google rank per keyword, filtered by Nashik / Pune / Mumbai / Maharashtra / India, course, intent and report month. KPIs, rank distribution, month-over-month trend, location comparison, quick wins, movers, course × location heatmap, sortable table and CSV export. Has its own filters (the date / platform / BDE filters don't apply) |
 | **Lead Tracker** *(admin)* | Every lead with name, filters, search, sorting, CSV export; click a lead for phone/WhatsApp, call notes and its journey |
 
-Global filters (date, platform, BDE) apply to every tab. Light/dark theme, keyboard shortcuts 1–5, responsive down to phone width, and Export PDF prints every tab.
+Global filters (date, platform, BDE) apply to every lead tab. Keyboard shortcuts 1–6. Light/dark theme, responsive down to phone width, and Export PDF prints every tab.
 
 ## Metric definitions
 
@@ -82,3 +83,14 @@ node scripts/dev-server.mjs
 ## Privacy
 
 This repo is public, so it holds **no lead data and no sheet id**. Personal details (names, phone numbers, call notes) leave the sheet only through the password-protected admin function. The public view still loads anonymised per-lead rows (date, city, qualification, status…) to draw its charts and filters.
+
+## Keyword Rankings data
+
+The tab reads two static files (no function or sheet needed):
+
+- `data/keywords.csv`: one row per **keyword × location × month**. Columns: `month` (YYYY-MM), `keyword`, `cluster`, `intent`, `page`, `geo` (India, Maharashtra, Mumbai, Pune or Nashik), `volume`, `competition` (Low / Medium / High), `kd` (0–100), `cpc` (INR), `rank` (position; `0` or empty = not in the top 50).
+- `data/keywords-meta.json`: `{"sample": true, ...}`. **Set `sample` to `false` (or delete the file) once the CSV holds real data**; this hides the "Sample data" banner.
+
+**Add a new month:** append that month's rows to `data/keywords.csv` and push. Old months stay, so every report stays available in the month picker, and Movers / trend compare each month with the one before it.
+
+The shipped CSV is **placeholder data**, not measured figures. Get real numbers from Google Search Console (Performance → Queries, filtered by country and region) plus volume and difficulty from Semrush, Ahrefs or Google Keyword Planner. Because the repo is public, `data/` is public too: don't put anything confidential in it.
