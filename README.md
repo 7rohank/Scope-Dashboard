@@ -8,6 +8,14 @@ It reads two files and needs no server, sheet or login.
 
 KPIs (keywords tracked, volume, average rank, top 10, estimated clicks, not ranking), rank distribution, volume by course, month-over-month trend, location comparison, quick wins (ranks 4 to 20), movers, a course by location heatmap, and a sortable keyword table with CSV export. Light and dark theme.
 
+## Live SEO & Traffic report
+
+`report.html` (linked as **Live SEO & Traffic** in the header) embeds the Data Studio (Looker Studio) report *SCOPE (scope.org.in) - SEO & Traffic Dashboard*, which reads Google Search Console and Google Analytics 4 live. It has two tabs, Search Visibility and Traffic Report, and needs no updates here: the data refreshes in Data Studio.
+
+- Embedding is turned on in the report (File, Embed report).
+- Who can see it on this site follows the report's own **Share** settings in Data Studio, not this repo. If it is shared only with specific Google accounts, visitors must be signed in with one of them.
+- To embed a different report, replace the `iframe` `src` in `report.html` with that report's `https://datastudio.google.com/embed/reporting/<report-id>` URL.
+
 ## Data
 
 - `data/keywords.csv`: one row per **keyword × location × month**. Columns: `month` (YYYY-MM), `keyword`, `cluster`, `intent`, `page`, `geo` (India, Maharashtra, Mumbai, Pune or Nashik), `volume`, `competition` (Low / Medium / High), `kd` (0 to 100), `cpc` (INR), `rank` (position; `0` or empty means not in the top 50).
