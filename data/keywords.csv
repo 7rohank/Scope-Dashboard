@@ -1,0 +1,523 @@
+month,keyword,cluster,intent,page,geo,volume,competition,kd,cpc,rank
+2026-10,full stack development course,Full Stack,Commercial,/programs,India,13910,High,62,95,22
+2026-10,full stack development course,Full Stack,Commercial,/programs,Maharashtra,1950,High,62,95,17
+2026-10,full stack development course,Full Stack,Commercial,/programs,Mumbai,700,High,62,95,26
+2026-10,full stack development course,Full Stack,Commercial,/programs,Pune,630,High,62,95,18
+2026-10,full stack development course,Full Stack,Commercial,/programs,Nashik,170,High,62,95,16
+2026-10,mern stack course,Full Stack,Commercial,/programs,India,6200,Medium,48,80,17
+2026-10,mern stack course,Full Stack,Commercial,/programs,Maharashtra,870,Medium,48,80,13
+2026-10,mern stack course,Full Stack,Commercial,/programs,Mumbai,310,Medium,48,80,19
+2026-10,mern stack course,Full Stack,Commercial,/programs,Pune,280,Medium,48,80,13
+2026-10,mern stack course,Full Stack,Commercial,/programs,Nashik,70,Medium,48,80,9
+2026-10,mean stack course,Full Stack,Commercial,/programs,India,2260,Low,35,70,16
+2026-10,mean stack course,Full Stack,Commercial,/programs,Maharashtra,320,Low,35,70,12
+2026-10,mean stack course,Full Stack,Commercial,/programs,Mumbai,110,Low,35,70,16
+2026-10,mean stack course,Full Stack,Commercial,/programs,Pune,100,Low,35,70,13
+2026-10,mean stack course,Full Stack,Commercial,/programs,Nashik,30,Low,35,70,6
+2026-10,full stack developer training with placement,Full Stack,Transactional,/programs,India,5080,High,58,110,29
+2026-10,full stack developer training with placement,Full Stack,Transactional,/programs,Maharashtra,710,High,58,110,26
+2026-10,full stack developer training with placement,Full Stack,Transactional,/programs,Mumbai,250,High,58,110,30
+2026-10,full stack developer training with placement,Full Stack,Transactional,/programs,Pune,230,High,58,110,25
+2026-10,full stack developer training with placement,Full Stack,Transactional,/programs,Nashik,60,High,58,110,20
+2026-10,full stack course in nashik,Full Stack,Local,/programs,Nashik,300,Low,18,60,6
+2026-10,full stack course in nashik,Full Stack,Local,/programs,Maharashtra,210,Low,18,60,7
+2026-10,full stack course in nashik,Full Stack,Local,/programs,India,300,Low,18,60,16
+2026-10,full stack course in pune,Full Stack,Local,/programs,Pune,1790,Medium,40,75,18
+2026-10,full stack course in pune,Full Stack,Local,/programs,Maharashtra,1250,Medium,40,75,15
+2026-10,full stack course in pune,Full Stack,Local,/programs,India,1790,Medium,40,75,26
+2026-10,ai ml course,AI & ML,Commercial,/programs,India,20870,High,70,120,37
+2026-10,ai ml course,AI & ML,Commercial,/programs,Maharashtra,2920,High,70,120,0
+2026-10,ai ml course,AI & ML,Commercial,/programs,Mumbai,1040,High,70,120,42
+2026-10,ai ml course,AI & ML,Commercial,/programs,Pune,940,High,70,120,36
+2026-10,ai ml course,AI & ML,Commercial,/programs,Nashik,250,High,70,120,32
+2026-10,machine learning course with placement,AI & ML,Transactional,/programs,India,7610,High,66,125,32
+2026-10,machine learning course with placement,AI & ML,Transactional,/programs,Maharashtra,1070,High,66,125,29
+2026-10,machine learning course with placement,AI & ML,Transactional,/programs,Mumbai,380,High,66,125,38
+2026-10,machine learning course with placement,AI & ML,Transactional,/programs,Pune,340,High,66,125,29
+2026-10,machine learning course with placement,AI & ML,Transactional,/programs,Nashik,90,High,66,125,28
+2026-10,artificial intelligence course in nashik,AI & ML,Local,/programs,Nashik,200,Low,15,55,10
+2026-10,artificial intelligence course in nashik,AI & ML,Local,/programs,Maharashtra,140,Low,15,55,5
+2026-10,artificial intelligence course in nashik,AI & ML,Local,/programs,India,200,Low,15,55,18
+2026-10,ai ml training in pune,AI & ML,Local,/programs,Pune,1500,Medium,44,90,22
+2026-10,ai ml training in pune,AI & ML,Local,/programs,Maharashtra,1050,Medium,44,90,21
+2026-10,ai ml training in pune,AI & ML,Local,/programs,India,1500,Medium,44,90,31
+2026-10,data science course,Data Science,Commercial,/programs,India,46530,High,78,140,44
+2026-10,data science course,Data Science,Commercial,/programs,Maharashtra,6510,High,78,140,43
+2026-10,data science course,Data Science,Commercial,/programs,Mumbai,2330,High,78,140,0
+2026-10,data science course,Data Science,Commercial,/programs,Pune,2090,High,78,140,43
+2026-10,data science course,Data Science,Commercial,/programs,Nashik,560,High,78,140,42
+2026-10,data science course with placement,Data Science,Transactional,/programs,India,11370,High,72,135,42
+2026-10,data science course with placement,Data Science,Transactional,/programs,Maharashtra,1590,High,72,135,35
+2026-10,data science course with placement,Data Science,Transactional,/programs,Mumbai,570,High,72,135,43
+2026-10,data science course with placement,Data Science,Transactional,/programs,Pune,510,High,72,135,0
+2026-10,data science course with placement,Data Science,Transactional,/programs,Nashik,140,High,72,135,0
+2026-10,data science classes in nashik,Data Science,Local,/programs,Nashik,240,Low,17,58,6
+2026-10,data science classes in nashik,Data Science,Local,/programs,Maharashtra,170,Low,17,58,7
+2026-10,data science classes in nashik,Data Science,Local,/programs,India,240,Low,17,58,19
+2026-10,data science course in pune,Data Science,Local,/programs,Pune,4140,High,55,100,0
+2026-10,data science course in pune,Data Science,Local,/programs,Maharashtra,2900,High,55,100,29
+2026-10,data science course in pune,Data Science,Local,/programs,India,4140,High,55,100,35
+2026-10,data science course in mumbai,Data Science,Local,/programs,Mumbai,3380,High,57,105,0
+2026-10,data science course in mumbai,Data Science,Local,/programs,Maharashtra,2370,High,57,105,31
+2026-10,data science course in mumbai,Data Science,Local,/programs,India,3380,High,57,105,41
+2026-10,data analytics course,Data Analytics,Commercial,/programs,India,31110,High,74,110,35
+2026-10,data analytics course,Data Analytics,Commercial,/programs,Maharashtra,4360,High,74,110,36
+2026-10,data analytics course,Data Analytics,Commercial,/programs,Mumbai,1560,High,74,110,39
+2026-10,data analytics course,Data Analytics,Commercial,/programs,Pune,1400,High,74,110,32
+2026-10,data analytics course,Data Analytics,Commercial,/programs,Nashik,370,High,74,110,29
+2026-10,data analytics course with placement,Data Analytics,Transactional,/programs,India,9310,High,68,115,31
+2026-10,data analytics course with placement,Data Analytics,Transactional,/programs,Maharashtra,1300,High,68,115,27
+2026-10,data analytics course with placement,Data Analytics,Transactional,/programs,Mumbai,470,High,68,115,32
+2026-10,data analytics course with placement,Data Analytics,Transactional,/programs,Pune,420,High,68,115,0
+2026-10,data analytics course with placement,Data Analytics,Transactional,/programs,Nashik,110,High,68,115,29
+2026-10,data analytics training in nashik,Data Analytics,Local,/programs,Nashik,160,Low,14,50,9
+2026-10,data analytics training in nashik,Data Analytics,Local,/programs,Maharashtra,110,Low,14,50,4
+2026-10,data analytics training in nashik,Data Analytics,Local,/programs,India,160,Low,14,50,15
+2026-10,power bi course,Data Analytics,Commercial,/programs,India,17010,Medium,52,85,0
+2026-10,power bi course,Data Analytics,Commercial,/programs,Maharashtra,2380,Medium,52,85,42
+2026-10,power bi course,Data Analytics,Commercial,/programs,Mumbai,850,Medium,52,85,43
+2026-10,power bi course,Data Analytics,Commercial,/programs,Pune,770,Medium,52,85,37
+2026-10,power bi course,Data Analytics,Commercial,/programs,Nashik,200,Medium,52,85,40
+2026-10,aws devops course,AWS DevOps,Commercial,/programs,India,4140,Medium,50,105,17
+2026-10,aws devops course,AWS DevOps,Commercial,/programs,Maharashtra,580,Medium,50,105,18
+2026-10,aws devops course,AWS DevOps,Commercial,/programs,Mumbai,210,Medium,50,105,23
+2026-10,aws devops course,AWS DevOps,Commercial,/programs,Pune,190,Medium,50,105,14
+2026-10,aws devops course,AWS DevOps,Commercial,/programs,Nashik,50,Medium,50,105,13
+2026-10,devops training with placement,AWS DevOps,Transactional,/programs,India,3380,Medium,47,100,21
+2026-10,devops training with placement,AWS DevOps,Transactional,/programs,Maharashtra,470,Medium,47,100,24
+2026-10,devops training with placement,AWS DevOps,Transactional,/programs,Mumbai,170,Medium,47,100,24
+2026-10,devops training with placement,AWS DevOps,Transactional,/programs,Pune,150,Medium,47,100,23
+2026-10,devops training with placement,AWS DevOps,Transactional,/programs,Nashik,40,Medium,47,100,14
+2026-10,devops course in nashik,AWS DevOps,Local,/programs,Nashik,80,Low,10,45,6
+2026-10,devops course in nashik,AWS DevOps,Local,/programs,Maharashtra,60,Low,10,45,6
+2026-10,devops course in nashik,AWS DevOps,Local,/programs,India,80,Low,10,45,16
+2026-10,devops course in pune,AWS DevOps,Local,/programs,Pune,1220,Medium,38,85,20
+2026-10,devops course in pune,AWS DevOps,Local,/programs,Maharashtra,860,Medium,38,85,21
+2026-10,devops course in pune,AWS DevOps,Local,/programs,India,1220,Medium,38,85,27
+2026-10,digital marketing course,Digital Marketing,Commercial,/programs,India,56870,High,76,70,0
+2026-10,digital marketing course,Digital Marketing,Commercial,/programs,Maharashtra,7960,High,76,70,42
+2026-10,digital marketing course,Digital Marketing,Commercial,/programs,Mumbai,2840,High,76,70,0
+2026-10,digital marketing course,Digital Marketing,Commercial,/programs,Pune,2560,High,76,70,46
+2026-10,digital marketing course,Digital Marketing,Commercial,/programs,Nashik,680,High,76,70,43
+2026-10,digital marketing course in nashik,Digital Marketing,Local,/programs,Nashik,450,Medium,28,45,9
+2026-10,digital marketing course in nashik,Digital Marketing,Local,/programs,Maharashtra,320,Medium,28,45,12
+2026-10,digital marketing course in nashik,Digital Marketing,Local,/programs,India,450,Medium,28,45,20
+2026-10,digital marketing classes in pune,Digital Marketing,Local,/programs,Pune,5080,High,56,60,32
+2026-10,digital marketing classes in pune,Digital Marketing,Local,/programs,Maharashtra,3550,High,56,60,32
+2026-10,digital marketing classes in pune,Digital Marketing,Local,/programs,India,5080,High,56,60,0
+2026-10,digital marketing course in mumbai,Digital Marketing,Local,/programs,Mumbai,7610,High,63,65,43
+2026-10,digital marketing course in mumbai,Digital Marketing,Local,/programs,Maharashtra,5330,High,63,65,41
+2026-10,digital marketing course in mumbai,Digital Marketing,Local,/programs,India,7610,High,63,65,0
+2026-10,ui ux design course,UI/UX,Commercial,/programs,India,25470,High,69,90,36
+2026-10,ui ux design course,UI/UX,Commercial,/programs,Maharashtra,3570,High,69,90,36
+2026-10,ui ux design course,UI/UX,Commercial,/programs,Mumbai,1270,High,69,90,41
+2026-10,ui ux design course,UI/UX,Commercial,/programs,Pune,1150,High,69,90,36
+2026-10,ui ux design course,UI/UX,Commercial,/programs,Nashik,310,High,69,90,31
+2026-10,ui ux course in nashik,UI/UX,Local,/programs,Nashik,130,Low,12,40,7
+2026-10,ui ux course in nashik,UI/UX,Local,/programs,Maharashtra,90,Low,12,40,11
+2026-10,ui ux course in nashik,UI/UX,Local,/programs,India,130,Low,12,40,15
+2026-10,ui ux design course in pune,UI/UX,Local,/programs,Pune,2730,Medium,46,70,25
+2026-10,ui ux design course in pune,UI/UX,Local,/programs,Maharashtra,1910,Medium,46,70,22
+2026-10,ui ux design course in pune,UI/UX,Local,/programs,India,2730,Medium,46,70,35
+2026-10,it training institute in nashik,Institute / Brand,Local,/,Nashik,550,Medium,30,55,7
+2026-10,it training institute in nashik,Institute / Brand,Local,/,Maharashtra,390,Medium,30,55,6
+2026-10,it training institute in nashik,Institute / Brand,Local,/,India,550,Medium,30,55,18
+2026-10,best it training institute in pune,Institute / Brand,Local,/,Pune,1500,High,49,80,31
+2026-10,best it training institute in pune,Institute / Brand,Local,/,Maharashtra,1050,High,49,80,30
+2026-10,best it training institute in pune,Institute / Brand,Local,/,India,1500,High,49,80,0
+2026-10,it course with internship and placement,Institute / Brand,Transactional,/programs,India,3010,High,54,95,32
+2026-10,it course with internship and placement,Institute / Brand,Transactional,/programs,Maharashtra,420,High,54,95,0
+2026-10,it course with internship and placement,Institute / Brand,Transactional,/programs,Mumbai,150,High,54,95,32
+2026-10,it course with internship and placement,Institute / Brand,Transactional,/programs,Pune,140,High,54,95,31
+2026-10,it course with internship and placement,Institute / Brand,Transactional,/programs,Nashik,40,High,54,95,22
+2026-10,sumago infotech,Institute / Brand,Navigational,/,India,680,Low,5,20,9
+2026-10,sumago infotech,Institute / Brand,Navigational,/,Maharashtra,90,Low,5,20,4
+2026-10,sumago infotech,Institute / Brand,Navigational,/,Mumbai,30,Low,5,20,6
+2026-10,sumago infotech,Institute / Brand,Navigational,/,Pune,30,Low,5,20,5
+2026-10,sumago infotech,Institute / Brand,Navigational,/,Nashik,10,Low,5,20,6
+2026-10,scope nashik,Institute / Brand,Navigational,/,Nashik,370,Low,8,15,4
+2026-10,scope nashik,Institute / Brand,Navigational,/,Maharashtra,260,Low,8,15,7
+2026-10,scope nashik,Institute / Brand,Navigational,/,India,370,Low,8,15,15
+2026-10,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,India,1790,Low,22,35,13
+2026-10,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Maharashtra,250,Low,22,35,9
+2026-10,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Mumbai,90,Low,22,35,12
+2026-10,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Pune,80,Low,22,35,12
+2026-10,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Nashik,20,Low,22,35,9
+2026-10,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,India,450,Low,16,30,5
+2026-10,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Maharashtra,60,Low,16,30,4
+2026-10,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Mumbai,20,Low,16,30,9
+2026-10,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Pune,20,Low,16,30,8
+2026-10,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Nashik,10,Low,16,30,4
+2026-10,corporate training for employees it,Faculty & Corporate,Commercial,/,India,1220,Medium,37,75,30
+2026-10,corporate training for employees it,Faculty & Corporate,Commercial,/,Maharashtra,170,Medium,37,75,24
+2026-10,corporate training for employees it,Faculty & Corporate,Commercial,/,Mumbai,60,Medium,37,75,28
+2026-10,corporate training for employees it,Faculty & Corporate,Commercial,/,Pune,50,Medium,37,75,23
+2026-10,corporate training for employees it,Faculty & Corporate,Commercial,/,Nashik,20,Medium,37,75,18
+2026-10,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,India,240,Low,14,40,6
+2026-10,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Maharashtra,30,Low,14,40,7
+2026-10,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Mumbai,10,Low,14,40,13
+2026-10,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Pune,10,Low,14,40,6
+2026-10,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Nashik,10,Low,14,40,4
+2026-10,verify certificate online,Utility,Navigational,/verify-certificate,India,830,Low,9,10,4
+2026-10,verify certificate online,Utility,Navigational,/verify-certificate,Maharashtra,120,Low,9,10,4
+2026-10,verify certificate online,Utility,Navigational,/verify-certificate,Mumbai,40,Low,9,10,9
+2026-10,verify certificate online,Utility,Navigational,/verify-certificate,Pune,40,Low,9,10,5
+2026-10,verify certificate online,Utility,Navigational,/verify-certificate,Nashik,10,Low,9,10,5
+2026-10,mern stack project ideas,Blog / Content,Informational,/blog,India,5080,Medium,33,25,24
+2026-10,mern stack project ideas,Blog / Content,Informational,/blog,Maharashtra,710,Medium,33,25,22
+2026-10,mern stack project ideas,Blog / Content,Informational,/blog,Mumbai,250,Medium,33,25,27
+2026-10,mern stack project ideas,Blog / Content,Informational,/blog,Pune,230,Medium,33,25,19
+2026-10,mern stack project ideas,Blog / Content,Informational,/blog,Nashik,60,Medium,33,25,17
+2026-10,data science career roadmap,Blog / Content,Informational,/blog,India,3380,Medium,36,30,31
+2026-10,data science career roadmap,Blog / Content,Informational,/blog,Maharashtra,470,Medium,36,30,25
+2026-10,data science career roadmap,Blog / Content,Informational,/blog,Mumbai,170,Medium,36,30,35
+2026-10,data science career roadmap,Blog / Content,Informational,/blog,Pune,150,Medium,36,30,26
+2026-10,data science career roadmap,Blog / Content,Informational,/blog,Nashik,40,Medium,36,30,25
+2026-11,full stack development course,Full Stack,Commercial,/programs,India,14360,High,62,95,19
+2026-11,full stack development course,Full Stack,Commercial,/programs,Maharashtra,2010,High,62,95,16
+2026-11,full stack development course,Full Stack,Commercial,/programs,Mumbai,720,High,62,95,23
+2026-11,full stack development course,Full Stack,Commercial,/programs,Pune,650,High,62,95,17
+2026-11,full stack development course,Full Stack,Commercial,/programs,Nashik,170,High,62,95,13
+2026-11,mern stack course,Full Stack,Commercial,/programs,India,6400,Medium,48,80,16
+2026-11,mern stack course,Full Stack,Commercial,/programs,Maharashtra,900,Medium,48,80,13
+2026-11,mern stack course,Full Stack,Commercial,/programs,Mumbai,320,Medium,48,80,16
+2026-11,mern stack course,Full Stack,Commercial,/programs,Pune,290,Medium,48,80,10
+2026-11,mern stack course,Full Stack,Commercial,/programs,Nashik,80,Medium,48,80,6
+2026-11,mean stack course,Full Stack,Commercial,/programs,India,2330,Low,35,70,13
+2026-11,mean stack course,Full Stack,Commercial,/programs,Maharashtra,330,Low,35,70,10
+2026-11,mean stack course,Full Stack,Commercial,/programs,Mumbai,120,Low,35,70,13
+2026-11,mean stack course,Full Stack,Commercial,/programs,Pune,100,Low,35,70,11
+2026-11,mean stack course,Full Stack,Commercial,/programs,Nashik,30,Low,35,70,3
+2026-11,full stack developer training with placement,Full Stack,Transactional,/programs,India,5240,High,58,110,27
+2026-11,full stack developer training with placement,Full Stack,Transactional,/programs,Maharashtra,730,High,58,110,24
+2026-11,full stack developer training with placement,Full Stack,Transactional,/programs,Mumbai,260,High,58,110,27
+2026-11,full stack developer training with placement,Full Stack,Transactional,/programs,Pune,240,High,58,110,23
+2026-11,full stack developer training with placement,Full Stack,Transactional,/programs,Nashik,60,High,58,110,17
+2026-11,full stack course in nashik,Full Stack,Local,/programs,Nashik,310,Low,18,60,2
+2026-11,full stack course in nashik,Full Stack,Local,/programs,Maharashtra,220,Low,18,60,4
+2026-11,full stack course in nashik,Full Stack,Local,/programs,India,310,Low,18,60,14
+2026-11,full stack course in pune,Full Stack,Local,/programs,Pune,1840,Medium,40,75,14
+2026-11,full stack course in pune,Full Stack,Local,/programs,Maharashtra,1290,Medium,40,75,14
+2026-11,full stack course in pune,Full Stack,Local,/programs,India,1840,Medium,40,75,25
+2026-11,ai ml course,AI & ML,Commercial,/programs,India,21530,High,70,120,33
+2026-11,ai ml course,AI & ML,Commercial,/programs,Maharashtra,3010,High,70,120,0
+2026-11,ai ml course,AI & ML,Commercial,/programs,Mumbai,1080,High,70,120,38
+2026-11,ai ml course,AI & ML,Commercial,/programs,Pune,970,High,70,120,35
+2026-11,ai ml course,AI & ML,Commercial,/programs,Nashik,260,High,70,120,28
+2026-11,machine learning course with placement,AI & ML,Transactional,/programs,India,7860,High,66,125,29
+2026-11,machine learning course with placement,AI & ML,Transactional,/programs,Maharashtra,1100,High,66,125,27
+2026-11,machine learning course with placement,AI & ML,Transactional,/programs,Mumbai,390,High,66,125,36
+2026-11,machine learning course with placement,AI & ML,Transactional,/programs,Pune,350,High,66,125,29
+2026-11,machine learning course with placement,AI & ML,Transactional,/programs,Nashik,90,High,66,125,26
+2026-11,artificial intelligence course in nashik,AI & ML,Local,/programs,Nashik,200,Low,15,55,7
+2026-11,artificial intelligence course in nashik,AI & ML,Local,/programs,Maharashtra,140,Low,15,55,3
+2026-11,artificial intelligence course in nashik,AI & ML,Local,/programs,India,200,Low,15,55,14
+2026-11,ai ml training in pune,AI & ML,Local,/programs,Pune,1550,Medium,44,90,19
+2026-11,ai ml training in pune,AI & ML,Local,/programs,Maharashtra,1090,Medium,44,90,20
+2026-11,ai ml training in pune,AI & ML,Local,/programs,India,1550,Medium,44,90,30
+2026-11,data science course,Data Science,Commercial,/programs,India,48020,High,78,140,42
+2026-11,data science course,Data Science,Commercial,/programs,Maharashtra,6720,High,78,140,42
+2026-11,data science course,Data Science,Commercial,/programs,Mumbai,2400,High,78,140,49
+2026-11,data science course,Data Science,Commercial,/programs,Pune,2160,High,78,140,41
+2026-11,data science course,Data Science,Commercial,/programs,Nashik,580,High,78,140,39
+2026-11,data science course with placement,Data Science,Transactional,/programs,India,11740,High,72,135,40
+2026-11,data science course with placement,Data Science,Transactional,/programs,Maharashtra,1640,High,72,135,34
+2026-11,data science course with placement,Data Science,Transactional,/programs,Mumbai,590,High,72,135,43
+2026-11,data science course with placement,Data Science,Transactional,/programs,Pune,530,High,72,135,0
+2026-11,data science course with placement,Data Science,Transactional,/programs,Nashik,140,High,72,135,0
+2026-11,data science classes in nashik,Data Science,Local,/programs,Nashik,250,Low,17,58,2
+2026-11,data science classes in nashik,Data Science,Local,/programs,Maharashtra,180,Low,17,58,5
+2026-11,data science classes in nashik,Data Science,Local,/programs,India,250,Low,17,58,16
+2026-11,data science course in pune,Data Science,Local,/programs,Pune,4270,High,55,100,25
+2026-11,data science course in pune,Data Science,Local,/programs,Maharashtra,2990,High,55,100,26
+2026-11,data science course in pune,Data Science,Local,/programs,India,4270,High,55,100,31
+2026-11,data science course in mumbai,Data Science,Local,/programs,Mumbai,3490,High,57,105,0
+2026-11,data science course in mumbai,Data Science,Local,/programs,Maharashtra,2440,High,57,105,27
+2026-11,data science course in mumbai,Data Science,Local,/programs,India,3490,High,57,105,39
+2026-11,data analytics course,Data Analytics,Commercial,/programs,India,32110,High,74,110,32
+2026-11,data analytics course,Data Analytics,Commercial,/programs,Maharashtra,4490,High,74,110,32
+2026-11,data analytics course,Data Analytics,Commercial,/programs,Mumbai,1610,High,74,110,35
+2026-11,data analytics course,Data Analytics,Commercial,/programs,Pune,1450,High,74,110,29
+2026-11,data analytics course,Data Analytics,Commercial,/programs,Nashik,390,High,74,110,25
+2026-11,data analytics course with placement,Data Analytics,Transactional,/programs,India,9600,High,68,115,29
+2026-11,data analytics course with placement,Data Analytics,Transactional,/programs,Maharashtra,1340,High,68,115,26
+2026-11,data analytics course with placement,Data Analytics,Transactional,/programs,Mumbai,480,High,68,115,30
+2026-11,data analytics course with placement,Data Analytics,Transactional,/programs,Pune,430,High,68,115,0
+2026-11,data analytics course with placement,Data Analytics,Transactional,/programs,Nashik,120,High,68,115,27
+2026-11,data analytics training in nashik,Data Analytics,Local,/programs,Nashik,160,Low,14,50,7
+2026-11,data analytics training in nashik,Data Analytics,Local,/programs,Maharashtra,120,Low,14,50,2
+2026-11,data analytics training in nashik,Data Analytics,Local,/programs,India,160,Low,14,50,15
+2026-11,power bi course,Data Analytics,Commercial,/programs,India,17560,Medium,52,85,0
+2026-11,power bi course,Data Analytics,Commercial,/programs,Maharashtra,2460,Medium,52,85,39
+2026-11,power bi course,Data Analytics,Commercial,/programs,Mumbai,880,Medium,52,85,41
+2026-11,power bi course,Data Analytics,Commercial,/programs,Pune,790,Medium,52,85,36
+2026-11,power bi course,Data Analytics,Commercial,/programs,Nashik,210,Medium,52,85,38
+2026-11,aws devops course,AWS DevOps,Commercial,/programs,India,4270,Medium,50,105,17
+2026-11,aws devops course,AWS DevOps,Commercial,/programs,Maharashtra,600,Medium,50,105,16
+2026-11,aws devops course,AWS DevOps,Commercial,/programs,Mumbai,210,Medium,50,105,20
+2026-11,aws devops course,AWS DevOps,Commercial,/programs,Pune,190,Medium,50,105,12
+2026-11,aws devops course,AWS DevOps,Commercial,/programs,Nashik,50,Medium,50,105,10
+2026-11,devops training with placement,AWS DevOps,Transactional,/programs,India,3490,Medium,47,100,18
+2026-11,devops training with placement,AWS DevOps,Transactional,/programs,Maharashtra,490,Medium,47,100,22
+2026-11,devops training with placement,AWS DevOps,Transactional,/programs,Mumbai,170,Medium,47,100,23
+2026-11,devops training with placement,AWS DevOps,Transactional,/programs,Pune,160,Medium,47,100,20
+2026-11,devops training with placement,AWS DevOps,Transactional,/programs,Nashik,40,Medium,47,100,13
+2026-11,devops course in nashik,AWS DevOps,Local,/programs,Nashik,90,Low,10,45,2
+2026-11,devops course in nashik,AWS DevOps,Local,/programs,Maharashtra,60,Low,10,45,3
+2026-11,devops course in nashik,AWS DevOps,Local,/programs,India,90,Low,10,45,14
+2026-11,devops course in pune,AWS DevOps,Local,/programs,Pune,1260,Medium,38,85,17
+2026-11,devops course in pune,AWS DevOps,Local,/programs,Maharashtra,880,Medium,38,85,19
+2026-11,devops course in pune,AWS DevOps,Local,/programs,India,1260,Medium,38,85,26
+2026-11,digital marketing course,Digital Marketing,Commercial,/programs,India,58680,High,76,70,50
+2026-11,digital marketing course,Digital Marketing,Commercial,/programs,Maharashtra,8220,High,76,70,40
+2026-11,digital marketing course,Digital Marketing,Commercial,/programs,Mumbai,2930,High,76,70,49
+2026-11,digital marketing course,Digital Marketing,Commercial,/programs,Pune,2640,High,76,70,44
+2026-11,digital marketing course,Digital Marketing,Commercial,/programs,Nashik,700,High,76,70,39
+2026-11,digital marketing course in nashik,Digital Marketing,Local,/programs,Nashik,470,Medium,28,45,8
+2026-11,digital marketing course in nashik,Digital Marketing,Local,/programs,Maharashtra,330,Medium,28,45,11
+2026-11,digital marketing course in nashik,Digital Marketing,Local,/programs,India,470,Medium,28,45,18
+2026-11,digital marketing classes in pune,Digital Marketing,Local,/programs,Pune,5240,High,56,60,29
+2026-11,digital marketing classes in pune,Digital Marketing,Local,/programs,Maharashtra,3670,High,56,60,30
+2026-11,digital marketing classes in pune,Digital Marketing,Local,/programs,India,5240,High,56,60,0
+2026-11,digital marketing course in mumbai,Digital Marketing,Local,/programs,Mumbai,7860,High,63,65,43
+2026-11,digital marketing course in mumbai,Digital Marketing,Local,/programs,Maharashtra,5500,High,63,65,39
+2026-11,digital marketing course in mumbai,Digital Marketing,Local,/programs,India,7860,High,63,65,0
+2026-11,ui ux design course,UI/UX,Commercial,/programs,India,26290,High,69,90,33
+2026-11,ui ux design course,UI/UX,Commercial,/programs,Maharashtra,3680,High,69,90,35
+2026-11,ui ux design course,UI/UX,Commercial,/programs,Mumbai,1310,High,69,90,41
+2026-11,ui ux design course,UI/UX,Commercial,/programs,Pune,1180,High,69,90,36
+2026-11,ui ux design course,UI/UX,Commercial,/programs,Nashik,320,High,69,90,31
+2026-11,ui ux course in nashik,UI/UX,Local,/programs,Nashik,140,Low,12,40,4
+2026-11,ui ux course in nashik,UI/UX,Local,/programs,Maharashtra,100,Low,12,40,7
+2026-11,ui ux course in nashik,UI/UX,Local,/programs,India,140,Low,12,40,14
+2026-11,ui ux design course in pune,UI/UX,Local,/programs,Pune,2810,Medium,46,70,22
+2026-11,ui ux design course in pune,UI/UX,Local,/programs,Maharashtra,1970,Medium,46,70,19
+2026-11,ui ux design course in pune,UI/UX,Local,/programs,India,2810,Medium,46,70,33
+2026-11,it training institute in nashik,Institute / Brand,Local,/,Nashik,570,Medium,30,55,4
+2026-11,it training institute in nashik,Institute / Brand,Local,/,Maharashtra,400,Medium,30,55,3
+2026-11,it training institute in nashik,Institute / Brand,Local,/,India,570,Medium,30,55,14
+2026-11,best it training institute in pune,Institute / Brand,Local,/,Pune,1550,High,49,80,28
+2026-11,best it training institute in pune,Institute / Brand,Local,/,Maharashtra,1090,High,49,80,28
+2026-11,best it training institute in pune,Institute / Brand,Local,/,India,1550,High,49,80,0
+2026-11,it course with internship and placement,Institute / Brand,Transactional,/programs,India,3100,High,54,95,30
+2026-11,it course with internship and placement,Institute / Brand,Transactional,/programs,Maharashtra,430,High,54,95,26
+2026-11,it course with internship and placement,Institute / Brand,Transactional,/programs,Mumbai,160,High,54,95,30
+2026-11,it course with internship and placement,Institute / Brand,Transactional,/programs,Pune,140,High,54,95,28
+2026-11,it course with internship and placement,Institute / Brand,Transactional,/programs,Nashik,40,High,54,95,20
+2026-11,sumago infotech,Institute / Brand,Navigational,/,India,700,Low,5,20,5
+2026-11,sumago infotech,Institute / Brand,Navigational,/,Maharashtra,100,Low,5,20,4
+2026-11,sumago infotech,Institute / Brand,Navigational,/,Mumbai,30,Low,5,20,3
+2026-11,sumago infotech,Institute / Brand,Navigational,/,Pune,30,Low,5,20,4
+2026-11,sumago infotech,Institute / Brand,Navigational,/,Nashik,10,Low,5,20,3
+2026-11,scope nashik,Institute / Brand,Navigational,/,Nashik,380,Low,8,15,3
+2026-11,scope nashik,Institute / Brand,Navigational,/,Maharashtra,260,Low,8,15,4
+2026-11,scope nashik,Institute / Brand,Navigational,/,India,380,Low,8,15,14
+2026-11,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,India,1840,Low,22,35,13
+2026-11,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Maharashtra,260,Low,22,35,7
+2026-11,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Mumbai,90,Low,22,35,9
+2026-11,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Pune,80,Low,22,35,8
+2026-11,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Nashik,20,Low,22,35,6
+2026-11,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,India,470,Low,16,30,3
+2026-11,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Maharashtra,60,Low,16,30,4
+2026-11,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Mumbai,20,Low,16,30,7
+2026-11,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Pune,20,Low,16,30,7
+2026-11,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Nashik,10,Low,16,30,2
+2026-11,corporate training for employees it,Faculty & Corporate,Commercial,/,India,1260,Medium,37,75,27
+2026-11,corporate training for employees it,Faculty & Corporate,Commercial,/,Maharashtra,180,Medium,37,75,22
+2026-11,corporate training for employees it,Faculty & Corporate,Commercial,/,Mumbai,60,Medium,37,75,26
+2026-11,corporate training for employees it,Faculty & Corporate,Commercial,/,Pune,60,Medium,37,75,23
+2026-11,corporate training for employees it,Faculty & Corporate,Commercial,/,Nashik,20,Medium,37,75,16
+2026-11,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,India,250,Low,14,40,6
+2026-11,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Maharashtra,30,Low,14,40,5
+2026-11,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Mumbai,10,Low,14,40,12
+2026-11,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Pune,10,Low,14,40,3
+2026-11,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Nashik,10,Low,14,40,3
+2026-11,verify certificate online,Utility,Navigational,/verify-certificate,India,850,Low,9,10,3
+2026-11,verify certificate online,Utility,Navigational,/verify-certificate,Maharashtra,120,Low,9,10,3
+2026-11,verify certificate online,Utility,Navigational,/verify-certificate,Mumbai,40,Low,9,10,6
+2026-11,verify certificate online,Utility,Navigational,/verify-certificate,Pune,40,Low,9,10,4
+2026-11,verify certificate online,Utility,Navigational,/verify-certificate,Nashik,10,Low,9,10,2
+2026-11,mern stack project ideas,Blog / Content,Informational,/blog,India,5240,Medium,33,25,23
+2026-11,mern stack project ideas,Blog / Content,Informational,/blog,Maharashtra,730,Medium,33,25,20
+2026-11,mern stack project ideas,Blog / Content,Informational,/blog,Mumbai,260,Medium,33,25,26
+2026-11,mern stack project ideas,Blog / Content,Informational,/blog,Pune,240,Medium,33,25,17
+2026-11,mern stack project ideas,Blog / Content,Informational,/blog,Nashik,60,Medium,33,25,16
+2026-11,data science career roadmap,Blog / Content,Informational,/blog,India,3490,Medium,36,30,29
+2026-11,data science career roadmap,Blog / Content,Informational,/blog,Maharashtra,490,Medium,36,30,25
+2026-11,data science career roadmap,Blog / Content,Informational,/blog,Mumbai,170,Medium,36,30,34
+2026-11,data science career roadmap,Blog / Content,Informational,/blog,Pune,160,Medium,36,30,23
+2026-11,data science career roadmap,Blog / Content,Informational,/blog,Nashik,40,Medium,36,30,24
+2026-12,full stack development course,Full Stack,Commercial,/programs,India,14800,High,62,95,17
+2026-12,full stack development course,Full Stack,Commercial,/programs,Maharashtra,2070,High,62,95,14
+2026-12,full stack development course,Full Stack,Commercial,/programs,Mumbai,740,High,62,95,22
+2026-12,full stack development course,Full Stack,Commercial,/programs,Pune,670,High,62,95,15
+2026-12,full stack development course,Full Stack,Commercial,/programs,Nashik,180,High,62,95,12
+2026-12,mern stack course,Full Stack,Commercial,/programs,India,6600,Medium,48,80,14
+2026-12,mern stack course,Full Stack,Commercial,/programs,Maharashtra,920,Medium,48,80,10
+2026-12,mern stack course,Full Stack,Commercial,/programs,Mumbai,330,Medium,48,80,15
+2026-12,mern stack course,Full Stack,Commercial,/programs,Pune,300,Medium,48,80,9
+2026-12,mern stack course,Full Stack,Commercial,/programs,Nashik,80,Medium,48,80,5
+2026-12,mean stack course,Full Stack,Commercial,/programs,India,2400,Low,35,70,11
+2026-12,mean stack course,Full Stack,Commercial,/programs,Maharashtra,340,Low,35,70,7
+2026-12,mean stack course,Full Stack,Commercial,/programs,Mumbai,120,Low,35,70,11
+2026-12,mean stack course,Full Stack,Commercial,/programs,Pune,110,Low,35,70,9
+2026-12,mean stack course,Full Stack,Commercial,/programs,Nashik,30,Low,35,70,1
+2026-12,full stack developer training with placement,Full Stack,Transactional,/programs,India,5400,High,58,110,25
+2026-12,full stack developer training with placement,Full Stack,Transactional,/programs,Maharashtra,760,High,58,110,21
+2026-12,full stack developer training with placement,Full Stack,Transactional,/programs,Mumbai,270,High,58,110,25
+2026-12,full stack developer training with placement,Full Stack,Transactional,/programs,Pune,240,High,58,110,21
+2026-12,full stack developer training with placement,Full Stack,Transactional,/programs,Nashik,60,High,58,110,15
+2026-12,full stack course in nashik,Full Stack,Local,/programs,Nashik,320,Low,18,60,1
+2026-12,full stack course in nashik,Full Stack,Local,/programs,Maharashtra,220,Low,18,60,3
+2026-12,full stack course in nashik,Full Stack,Local,/programs,India,320,Low,18,60,12
+2026-12,full stack course in pune,Full Stack,Local,/programs,Pune,1900,Medium,40,75,13
+2026-12,full stack course in pune,Full Stack,Local,/programs,Maharashtra,1330,Medium,40,75,11
+2026-12,full stack course in pune,Full Stack,Local,/programs,India,1900,Medium,40,75,22
+2026-12,ai ml course,AI & ML,Commercial,/programs,India,22200,High,70,120,32
+2026-12,ai ml course,AI & ML,Commercial,/programs,Maharashtra,3110,High,70,120,0
+2026-12,ai ml course,AI & ML,Commercial,/programs,Mumbai,1110,High,70,120,37
+2026-12,ai ml course,AI & ML,Commercial,/programs,Pune,1000,High,70,120,33
+2026-12,ai ml course,AI & ML,Commercial,/programs,Nashik,270,High,70,120,27
+2026-12,machine learning course with placement,AI & ML,Transactional,/programs,India,8100,High,66,125,27
+2026-12,machine learning course with placement,AI & ML,Transactional,/programs,Maharashtra,1130,High,66,125,24
+2026-12,machine learning course with placement,AI & ML,Transactional,/programs,Mumbai,400,High,66,125,34
+2026-12,machine learning course with placement,AI & ML,Transactional,/programs,Pune,360,High,66,125,26
+2026-12,machine learning course with placement,AI & ML,Transactional,/programs,Nashik,100,High,66,125,24
+2026-12,artificial intelligence course in nashik,AI & ML,Local,/programs,Nashik,210,Low,15,55,6
+2026-12,artificial intelligence course in nashik,AI & ML,Local,/programs,Maharashtra,150,Low,15,55,2
+2026-12,artificial intelligence course in nashik,AI & ML,Local,/programs,India,210,Low,15,55,13
+2026-12,ai ml training in pune,AI & ML,Local,/programs,Pune,1600,Medium,44,90,17
+2026-12,ai ml training in pune,AI & ML,Local,/programs,Maharashtra,1120,Medium,44,90,18
+2026-12,ai ml training in pune,AI & ML,Local,/programs,India,1600,Medium,44,90,27
+2026-12,data science course,Data Science,Commercial,/programs,India,49500,High,78,140,40
+2026-12,data science course,Data Science,Commercial,/programs,Maharashtra,6930,High,78,140,40
+2026-12,data science course,Data Science,Commercial,/programs,Mumbai,2480,High,78,140,47
+2026-12,data science course,Data Science,Commercial,/programs,Pune,2230,High,78,140,38
+2026-12,data science course,Data Science,Commercial,/programs,Nashik,590,High,78,140,37
+2026-12,data science course with placement,Data Science,Transactional,/programs,India,12100,High,72,135,38
+2026-12,data science course with placement,Data Science,Transactional,/programs,Maharashtra,1690,High,72,135,32
+2026-12,data science course with placement,Data Science,Transactional,/programs,Mumbai,600,High,72,135,40
+2026-12,data science course with placement,Data Science,Transactional,/programs,Pune,540,High,72,135,0
+2026-12,data science course with placement,Data Science,Transactional,/programs,Nashik,140,High,72,135,0
+2026-12,data science classes in nashik,Data Science,Local,/programs,Nashik,260,Low,17,58,1
+2026-12,data science classes in nashik,Data Science,Local,/programs,Maharashtra,180,Low,17,58,3
+2026-12,data science classes in nashik,Data Science,Local,/programs,India,260,Low,17,58,15
+2026-12,data science course in pune,Data Science,Local,/programs,Pune,4400,High,55,100,24
+2026-12,data science course in pune,Data Science,Local,/programs,Maharashtra,3080,High,55,100,24
+2026-12,data science course in pune,Data Science,Local,/programs,India,4400,High,55,100,30
+2026-12,data science course in mumbai,Data Science,Local,/programs,Mumbai,3600,High,57,105,27
+2026-12,data science course in mumbai,Data Science,Local,/programs,Maharashtra,2520,High,57,105,26
+2026-12,data science course in mumbai,Data Science,Local,/programs,India,3600,High,57,105,36
+2026-12,data analytics course,Data Analytics,Commercial,/programs,India,33100,High,74,110,30
+2026-12,data analytics course,Data Analytics,Commercial,/programs,Maharashtra,4630,High,74,110,31
+2026-12,data analytics course,Data Analytics,Commercial,/programs,Mumbai,1660,High,74,110,34
+2026-12,data analytics course,Data Analytics,Commercial,/programs,Pune,1490,High,74,110,28
+2026-12,data analytics course,Data Analytics,Commercial,/programs,Nashik,400,High,74,110,24
+2026-12,data analytics course with placement,Data Analytics,Transactional,/programs,India,9900,High,68,115,26
+2026-12,data analytics course with placement,Data Analytics,Transactional,/programs,Maharashtra,1390,High,68,115,24
+2026-12,data analytics course with placement,Data Analytics,Transactional,/programs,Mumbai,500,High,68,115,28
+2026-12,data analytics course with placement,Data Analytics,Transactional,/programs,Pune,450,High,68,115,0
+2026-12,data analytics course with placement,Data Analytics,Transactional,/programs,Nashik,120,High,68,115,25
+2026-12,data analytics training in nashik,Data Analytics,Local,/programs,Nashik,170,Low,14,50,5
+2026-12,data analytics training in nashik,Data Analytics,Local,/programs,Maharashtra,120,Low,14,50,1
+2026-12,data analytics training in nashik,Data Analytics,Local,/programs,India,170,Low,14,50,12
+2026-12,power bi course,Data Analytics,Commercial,/programs,India,18100,Medium,52,85,0
+2026-12,power bi course,Data Analytics,Commercial,/programs,Maharashtra,2530,Medium,52,85,37
+2026-12,power bi course,Data Analytics,Commercial,/programs,Mumbai,900,Medium,52,85,40
+2026-12,power bi course,Data Analytics,Commercial,/programs,Pune,810,Medium,52,85,34
+2026-12,power bi course,Data Analytics,Commercial,/programs,Nashik,220,Medium,52,85,37
+2026-12,aws devops course,AWS DevOps,Commercial,/programs,India,4400,Medium,50,105,14
+2026-12,aws devops course,AWS DevOps,Commercial,/programs,Maharashtra,620,Medium,50,105,15
+2026-12,aws devops course,AWS DevOps,Commercial,/programs,Mumbai,220,Medium,50,105,19
+2026-12,aws devops course,AWS DevOps,Commercial,/programs,Pune,200,Medium,50,105,10
+2026-12,aws devops course,AWS DevOps,Commercial,/programs,Nashik,50,Medium,50,105,9
+2026-12,devops training with placement,AWS DevOps,Transactional,/programs,India,3600,Medium,47,100,16
+2026-12,devops training with placement,AWS DevOps,Transactional,/programs,Maharashtra,500,Medium,47,100,20
+2026-12,devops training with placement,AWS DevOps,Transactional,/programs,Mumbai,180,Medium,47,100,20
+2026-12,devops training with placement,AWS DevOps,Transactional,/programs,Pune,160,Medium,47,100,18
+2026-12,devops training with placement,AWS DevOps,Transactional,/programs,Nashik,40,Medium,47,100,10
+2026-12,devops course in nashik,AWS DevOps,Local,/programs,Nashik,90,Low,10,45,1
+2026-12,devops course in nashik,AWS DevOps,Local,/programs,Maharashtra,60,Low,10,45,2
+2026-12,devops course in nashik,AWS DevOps,Local,/programs,India,90,Low,10,45,11
+2026-12,devops course in pune,AWS DevOps,Local,/programs,Pune,1300,Medium,38,85,15
+2026-12,devops course in pune,AWS DevOps,Local,/programs,Maharashtra,910,Medium,38,85,16
+2026-12,devops course in pune,AWS DevOps,Local,/programs,India,1300,Medium,38,85,24
+2026-12,digital marketing course,Digital Marketing,Commercial,/programs,India,60500,High,76,70,47
+2026-12,digital marketing course,Digital Marketing,Commercial,/programs,Maharashtra,8470,High,76,70,39
+2026-12,digital marketing course,Digital Marketing,Commercial,/programs,Mumbai,3020,High,76,70,48
+2026-12,digital marketing course,Digital Marketing,Commercial,/programs,Pune,2720,High,76,70,41
+2026-12,digital marketing course,Digital Marketing,Commercial,/programs,Nashik,730,High,76,70,38
+2026-12,digital marketing course in nashik,Digital Marketing,Local,/programs,Nashik,480,Medium,28,45,6
+2026-12,digital marketing course in nashik,Digital Marketing,Local,/programs,Maharashtra,340,Medium,28,45,9
+2026-12,digital marketing course in nashik,Digital Marketing,Local,/programs,India,480,Medium,28,45,16
+2026-12,digital marketing classes in pune,Digital Marketing,Local,/programs,Pune,5400,High,56,60,27
+2026-12,digital marketing classes in pune,Digital Marketing,Local,/programs,Maharashtra,3780,High,56,60,28
+2026-12,digital marketing classes in pune,Digital Marketing,Local,/programs,India,5400,High,56,60,0
+2026-12,digital marketing course in mumbai,Digital Marketing,Local,/programs,Mumbai,8100,High,63,65,40
+2026-12,digital marketing course in mumbai,Digital Marketing,Local,/programs,Maharashtra,5670,High,63,65,36
+2026-12,digital marketing course in mumbai,Digital Marketing,Local,/programs,India,8100,High,63,65,48
+2026-12,ui ux design course,UI/UX,Commercial,/programs,India,27100,High,69,90,32
+2026-12,ui ux design course,UI/UX,Commercial,/programs,Maharashtra,3790,High,69,90,32
+2026-12,ui ux design course,UI/UX,Commercial,/programs,Mumbai,1360,High,69,90,38
+2026-12,ui ux design course,UI/UX,Commercial,/programs,Pune,1220,High,69,90,33
+2026-12,ui ux design course,UI/UX,Commercial,/programs,Nashik,320,High,69,90,28
+2026-12,ui ux course in nashik,UI/UX,Local,/programs,Nashik,140,Low,12,40,3
+2026-12,ui ux course in nashik,UI/UX,Local,/programs,Maharashtra,100,Low,12,40,6
+2026-12,ui ux course in nashik,UI/UX,Local,/programs,India,140,Low,12,40,12
+2026-12,ui ux design course in pune,UI/UX,Local,/programs,Pune,2900,Medium,46,70,21
+2026-12,ui ux design course in pune,UI/UX,Local,/programs,Maharashtra,2030,Medium,46,70,17
+2026-12,ui ux design course in pune,UI/UX,Local,/programs,India,2900,Medium,46,70,30
+2026-12,it training institute in nashik,Institute / Brand,Local,/,Nashik,590,Medium,30,55,2
+2026-12,it training institute in nashik,Institute / Brand,Local,/,Maharashtra,410,Medium,30,55,1
+2026-12,it training institute in nashik,Institute / Brand,Local,/,India,590,Medium,30,55,13
+2026-12,best it training institute in pune,Institute / Brand,Local,/,Pune,1600,High,49,80,26
+2026-12,best it training institute in pune,Institute / Brand,Local,/,Maharashtra,1120,High,49,80,25
+2026-12,best it training institute in pune,Institute / Brand,Local,/,India,1600,High,49,80,0
+2026-12,it course with internship and placement,Institute / Brand,Transactional,/programs,India,3200,High,54,95,29
+2026-12,it course with internship and placement,Institute / Brand,Transactional,/programs,Maharashtra,450,High,54,95,24
+2026-12,it course with internship and placement,Institute / Brand,Transactional,/programs,Mumbai,160,High,54,95,29
+2026-12,it course with internship and placement,Institute / Brand,Transactional,/programs,Pune,140,High,54,95,26
+2026-12,it course with internship and placement,Institute / Brand,Transactional,/programs,Nashik,40,High,54,95,19
+2026-12,sumago infotech,Institute / Brand,Navigational,/,India,720,Low,5,20,4
+2026-12,sumago infotech,Institute / Brand,Navigational,/,Maharashtra,100,Low,5,20,1
+2026-12,sumago infotech,Institute / Brand,Navigational,/,Mumbai,40,Low,5,20,1
+2026-12,sumago infotech,Institute / Brand,Navigational,/,Pune,30,Low,5,20,1
+2026-12,sumago infotech,Institute / Brand,Navigational,/,Nashik,10,Low,5,20,1
+2026-12,scope nashik,Institute / Brand,Navigational,/,Nashik,390,Low,8,15,1
+2026-12,scope nashik,Institute / Brand,Navigational,/,Maharashtra,270,Low,8,15,2
+2026-12,scope nashik,Institute / Brand,Navigational,/,India,390,Low,8,15,11
+2026-12,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,India,1900,Low,22,35,10
+2026-12,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Maharashtra,270,Low,22,35,5
+2026-12,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Mumbai,100,Low,22,35,8
+2026-12,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Pune,90,Low,22,35,7
+2026-12,faculty development program on ai,Faculty & Corporate,Informational,/faculty-development,Nashik,20,Low,22,35,5
+2026-12,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,India,480,Low,16,30,2
+2026-12,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Maharashtra,70,Low,16,30,1
+2026-12,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Mumbai,20,Low,16,30,6
+2026-12,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Pune,20,Low,16,30,5
+2026-12,fdp on full stack development,Faculty & Corporate,Informational,/faculty-development,Nashik,10,Low,16,30,1
+2026-12,corporate training for employees it,Faculty & Corporate,Commercial,/,India,1300,Medium,37,75,26
+2026-12,corporate training for employees it,Faculty & Corporate,Commercial,/,Maharashtra,180,Medium,37,75,19
+2026-12,corporate training for employees it,Faculty & Corporate,Commercial,/,Mumbai,60,Medium,37,75,25
+2026-12,corporate training for employees it,Faculty & Corporate,Commercial,/,Pune,60,Medium,37,75,20
+2026-12,corporate training for employees it,Faculty & Corporate,Commercial,/,Nashik,20,Medium,37,75,15
+2026-12,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,India,260,Low,14,40,3
+2026-12,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Maharashtra,40,Low,14,40,2
+2026-12,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Mumbai,10,Low,14,40,10
+2026-12,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Pune,10,Low,14,40,1
+2026-12,college mou for training and placement,Faculty & Corporate,Commercial,/moucategorydetails,Nashik,10,Low,14,40,1
+2026-12,verify certificate online,Utility,Navigational,/verify-certificate,India,880,Low,9,10,1
+2026-12,verify certificate online,Utility,Navigational,/verify-certificate,Maharashtra,120,Low,9,10,1
+2026-12,verify certificate online,Utility,Navigational,/verify-certificate,Mumbai,40,Low,9,10,5
+2026-12,verify certificate online,Utility,Navigational,/verify-certificate,Pune,40,Low,9,10,1
+2026-12,verify certificate online,Utility,Navigational,/verify-certificate,Nashik,10,Low,9,10,1
+2026-12,mern stack project ideas,Blog / Content,Informational,/blog,India,5400,Medium,33,25,20
+2026-12,mern stack project ideas,Blog / Content,Informational,/blog,Maharashtra,760,Medium,33,25,19
+2026-12,mern stack project ideas,Blog / Content,Informational,/blog,Mumbai,270,Medium,33,25,24
+2026-12,mern stack project ideas,Blog / Content,Informational,/blog,Pune,240,Medium,33,25,15
+2026-12,mern stack project ideas,Blog / Content,Informational,/blog,Nashik,60,Medium,33,25,14
+2026-12,data science career roadmap,Blog / Content,Informational,/blog,India,3600,Medium,36,30,28
+2026-12,data science career roadmap,Blog / Content,Informational,/blog,Maharashtra,500,Medium,36,30,22
+2026-12,data science career roadmap,Blog / Content,Informational,/blog,Mumbai,180,Medium,36,30,32
+2026-12,data science career roadmap,Blog / Content,Informational,/blog,Pune,160,Medium,36,30,22
+2026-12,data science career roadmap,Blog / Content,Informational,/blog,Nashik,40,Medium,36,30,22
