@@ -177,23 +177,23 @@
     // rank distribution
     const bk = [0, 0, 0, 0, 0];
     rows.forEach((d) => { bk[!d.rank ? 4 : d.rank <= 3 ? 0 : d.rank <= 10 ? 1 : d.rank <= 20 ? 2 : 3]++; });
-    chart('ch-kw-rank', { type: 'bar', data: { labels: ['1 to 3', '4 to 10', '11 to 20', '21 to 50', 'Not ranking'], datasets: [{ data: bk, backgroundColor: ['#15803d', '#84cc16', '#f59e0b', '#ef4444', '#c9c8c3'], borderRadius: 10, borderSkipped: false, maxBarThickness: 56 }] },
+    chart('ch-kw-rank', { type: 'bar', data: { labels: ['1 to 3', '4 to 10', '11 to 20', '21 to 50', 'Not ranking'], datasets: [{ data: bk, backgroundColor: ['#14161a', '#4a4f5c', '#8b909c', '#c4c7cd', '#e6e4df'], borderRadius: 4, borderSkipped: false, maxBarThickness: 56 }] },
       options: { scales: { x: noGrid(), y: gridScale({ beginAtZero: true }) }, plugins: { tooltip: { callbacks: { label: (c) => ` ${c.raw} keywords (${pct(c.raw, s.n)}%)` } } } } });
     // volume by cluster
     const byC = [...groupBy(rows, 'cluster')].map(([k, g]) => ({ k, vol: g.reduce((a, d) => a + d.volume, 0), top10: g.filter((d) => d.rank > 0 && d.rank <= 10).length, n: g.length })).sort((x, y) => y.vol - x.vol);
-    chart('ch-kw-cluster', { type: 'bar', data: { labels: byC.map((x) => x.k), datasets: [{ data: byC.map((x) => x.vol), backgroundColor: hGrad('#9a0f15', '#e2575c'), borderRadius: 8, borderSkipped: false, maxBarThickness: 20 }] },
+    chart('ch-kw-cluster', { type: 'bar', data: { labels: byC.map((x) => x.k), datasets: [{ data: byC.map((x) => x.vol), backgroundColor: '#2b2f36', borderRadius: 3, borderSkipped: false, maxBarThickness: 14 }] },
       options: { indexAxis: 'y', scales: { x: gridScale({ beginAtZero: true }), y: noGrid({ ticks: { ...tick(), color: css('--fg-2'), autoSkip: false } }) }, plugins: { tooltip: { callbacks: { label: (c) => ` ${fmtN(c.raw)} searches/month`, afterLabel: (c) => ` ${byC[c.dataIndex].top10} of ${byC[c.dataIndex].n} keywords in the top 10` } } } } });
     // trend across months (selected location)
     const tr = KW_MONTHS.map((m) => ({ m, st: kwStats(inMonth(m, state.kwGeo)) }));
     chart('ch-kw-trend', { data: { labels: tr.map((x) => monthLabel(x.m)), datasets: [
-      { type: 'bar', label: 'Top-10 keywords', data: tr.map((x) => x.st.top10), backgroundColor: 'rgba(31,41,55,.9)', borderRadius: 10, borderSkipped: false, maxBarThickness: 52, yAxisID: 'y', order: 2 },
-      { type: 'line', label: 'Avg. rank', data: tr.map((x) => Math.round(x.st.avg * 10) / 10), borderColor: '#c8161d', backgroundColor: '#c8161d', tension: .3, pointRadius: 5, yAxisID: 'y2', order: 1 },
+      { type: 'bar', label: 'Top-10 keywords', data: tr.map((x) => x.st.top10), backgroundColor: '#dcdad5', borderRadius: 4, borderSkipped: false, maxBarThickness: 52, yAxisID: 'y', order: 2 },
+      { type: 'line', label: 'Avg. rank', data: tr.map((x) => Math.round(x.st.avg * 10) / 10), borderColor: '#c8161d', backgroundColor: '#c8161d', tension: .3, pointRadius: 3, borderWidth: 2, yAxisID: 'y2', order: 1 },
     ] }, options: { interaction: { mode: 'index', intersect: false }, scales: { x: noGrid(), y: gridScale({ beginAtZero: true }), y2: { position: 'right', reverse: true, grid: { display: false }, border: { display: false }, ticks: { color: '#c8161d' }, title: { display: true, text: 'Avg. rank (lower is better)', color: css('--fg-3') } } }, plugins: { legend: legendTop } } });
     // location comparison (all locations, other filters applied)
     const gs = KW_GEOS.map((g) => ({ g, st: kwStats(inMonth(state.kwMonth, g)) }));
     chart('ch-kw-geo', { data: { labels: gs.map((x) => x.g), datasets: [
-      { type: 'bar', label: 'Top-10 share %', data: gs.map((x) => pct(x.st.top10, x.st.n)), backgroundColor: 'rgba(31,41,55,.9)', borderRadius: 10, borderSkipped: false, maxBarThickness: 48, yAxisID: 'y', order: 2 },
-      { type: 'line', label: 'Avg. rank', data: gs.map((x) => Math.round(x.st.avg * 10) / 10), borderColor: '#c8161d', backgroundColor: '#c8161d', pointRadius: 6, showLine: false, yAxisID: 'y2', order: 1 },
+      { type: 'bar', label: 'Top-10 share %', data: gs.map((x) => pct(x.st.top10, x.st.n)), backgroundColor: '#dcdad5', borderRadius: 4, borderSkipped: false, maxBarThickness: 48, yAxisID: 'y', order: 2 },
+      { type: 'line', label: 'Avg. rank', data: gs.map((x) => Math.round(x.st.avg * 10) / 10), borderColor: '#c8161d', backgroundColor: '#c8161d', pointRadius: 4, showLine: false, yAxisID: 'y2', order: 1 },
     ] }, options: { interaction: { mode: 'index', intersect: false }, scales: { x: noGrid(), y: gridScale({ beginAtZero: true, max: 100, ticks: { ...tick(), callback: (v) => v + '%' } }), y2: { position: 'right', reverse: true, min: 0, grid: { display: false }, border: { display: false }, ticks: { color: '#c8161d' } } }, plugins: { legend: legendTop } } });
     // quick wins
     const win = rows.filter((d) => d.rank >= 4 && d.rank <= 20).sort((x, y) => y.score - x.score).slice(0, 12);
